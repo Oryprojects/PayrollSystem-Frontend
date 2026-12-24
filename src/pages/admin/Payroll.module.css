@@ -1,0 +1,853 @@
+.container {
+    padding: 0;           /* mainContent in DashboardLayout provides 2rem outer padding */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--color-ink);
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.statusBadge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.statusDraft {
+    background: var(--color-warning-light);
+    color: var(--color-brand-amber-deep);
+    border: 1px solid var(--color-warning-light);
+}
+
+.statusApproved {
+    background: var(--color-success-light);
+    color: var(--color-success-text);
+    border: 1px solid #bbf7d0;
+}
+
+.statusLocked {
+    background: var(--color-primary-light);
+    color: var(--color-primary-hover);
+    border: 1px solid var(--color-primary-light);
+}
+
+.currentMonthBadge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    background: var(--color-primary-light);
+    color: var(--color-primary-hover);
+    border: 1px solid var(--color-primary-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    color: var(--color-ink-muted);
+    font-size: 14px;
+}
+
+.headerActions {
+    display: flex;
+    gap: 1rem;
+}
+
+.primaryBtn,
+.secondaryBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.primaryBtn {
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    color: #fff;
+}
+
+.primaryBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+}
+
+.secondaryBtn {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink-muted);
+    border: 1px solid var(--color-hairline);
+}
+
+.secondaryBtn:hover {
+    background: var(--color-hairline);
+}
+
+/* Period Selector */
+.periodSelector {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--color-surface-page);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+}
+
+.periodGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.periodGroup label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.periodInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+}
+
+.periodLabel {
+    font-size: 12px;
+    color: var(--color-ink-muted);
+    font-weight: 500;
+}
+
+.periodValue {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.select {
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+    color: var(--color-ink);
+    font-size: 14px;
+    cursor: pointer;
+    min-width: 150px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.select:hover {
+    border-color: var(--color-hairline);
+}
+
+.select:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+.select option {
+    background: var(--color-surface);
+    color: var(--color-ink);
+}
+
+/* Summary Cards */
+.summaryGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summaryCard {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.summaryCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.summaryIcon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.summaryContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.summaryLabel {
+    font-size: 12px;
+    color: var(--color-ink-muted);
+    font-weight: 500;
+}
+
+.summaryValue {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.summarySubtext {
+    font-size: 11px;
+    color: var(--color-ink-muted);
+    margin-top: 0.25rem;
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.searchBox {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+    position: relative;
+}
+
+.searchBox .material-icons {
+    color: var(--color-ink-muted);
+}
+
+.searchBox input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-ink);
+    font-size: 14px;
+    box-shadow: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.searchBox input::placeholder {
+    color: var(--color-ink-muted);
+}
+
+.clearBtn {
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
+    cursor: pointer;
+    color: var(--color-ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.clearBtn:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+}
+
+.clearBtn .material-icons {
+    font-size: 18px;
+}
+
+.resetBtn,
+.resetBtnInline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+    color: var(--color-ink-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.resetBtn:hover,
+.resetBtnInline:hover {
+    background: var(--color-surface-sunken);
+    border-color: var(--color-hairline);
+    color: var(--color-ink);
+}
+
+.resetBtnInline {
+    margin-top: 1rem;
+}
+
+/* Table */
+.tableContainer {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table thead {
+    background: var(--color-surface-page);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    font-size: 14px;
+    border-bottom: 2px solid var(--color-hairline);
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: all 0.3s;
+}
+
+.table tbody tr:hover {
+    background: var(--color-surface-sunken);
+}
+
+.table td {
+    padding: 1rem;
+    color: var(--color-ink);
+    font-size: 14px;
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.rightAlign {
+    text-align: right;
+}
+
+/* Employee Info */
+.empInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.empName {
+    font-weight: 500;
+    color: var(--color-ink);
+}
+
+.empId {
+    font-size: 12px;
+    color: var(--color-ink-muted);
+    font-family: 'Courier New', monospace;
+}
+
+.department {
+    padding: 0.25rem 0.75rem;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 4px;
+    font-size: 12px;
+    color: #00d4ff;
+    font-weight: 500;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.actionBtn {
+    background: transparent;
+    border: 1px solid var(--color-hairline);
+    padding: 0.5rem;
+    border-radius: 4px;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.actionBtn:hover {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: #00d4ff;
+    color: #00d4ff;
+}
+
+.actionBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.deleteBtn:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+/* Empty State */
+.emptyState {
+    text-align: center;
+    padding: 3rem;
+    color: var(--color-ink-muted);
+}
+
+.emptyState .material-icons {
+    font-size: 48px;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.emptyState p {
+    font-size: 16px;
+}
+
+/* Footer */
+.footer {
+    margin-top: 1rem;
+    padding: 1rem;
+    text-align: center;
+    color: var(--color-ink-muted);
+    font-size: 14px;
+}
+
+.filterIndicator {
+    color: #00d4ff;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .summaryGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .headerActions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .summaryGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PAYROLL TABLE  —  clean, single-value-per-cell (Zoho / Razorpay pattern)
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Wrapper */
+.prTableWrap {
+    background: var(--color-surface);
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Table base */
+.prTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+/* Header */
+.prTh {
+    padding: 11px 20px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8898aa;
+    background: #f7f9fc;
+    border-bottom: 1px solid #e8edf2;
+    white-space: nowrap;
+}
+.prThNum { text-align: right; }
+
+/* Body rows */
+.prRow {
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+.prRow:last-child { border-bottom: none; }
+.prRow:hover { background: #f7fbff; }
+
+.prTd { padding: 16px 20px; vertical-align: middle; }
+
+/* Totals row */
+.prTotalsRow {
+    background: #f7f9fc;
+    border-top: 2px solid #e8edf2;
+}
+.prTotalsRow .prTd { padding: 14px 20px; }
+.prTotalsLabel { font-size: 12px; font-weight: 700; color: var(--color-ink-muted); }
+
+/* ── Employee cell ─────────────────────────────────────────────────────── */
+.prEmpCell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 200px;
+}
+.prAvatar {
+    flex-shrink: 0;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%);
+    color: #fff; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+}
+.prName  { font-size: 14px; font-weight: 600; color: #1a2332; line-height: 1.3; }
+.prSub   { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+.prEmpId { font-size: 11px; color: var(--color-ink-muted); font-family: 'SF Mono', monospace; }
+.prDot   { color: var(--color-hairline); font-size: 10px; }
+.prDept  { font-size: 11px; color: var(--color-ink-muted); }
+
+/* ── Numeric amount cells ──────────────────────────────────────────────── */
+.prNumCell  { text-align: right; }
+.prGrossAmt {
+    font-size: 14px; font-weight: 600; color: #1a2332;
+    font-variant-numeric: tabular-nums;
+}
+.prDedAmt {
+    font-size: 14px; font-weight: 600; color: #e53e3e;
+    font-variant-numeric: tabular-nums;
+}
+.prNetAmt {
+    font-size: 15px; font-weight: 700; color: #276749;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Days / LOP cell ───────────────────────────────────────────────────── */
+.prDaysCell  { display: flex; flex-direction: column; gap: 4px; }
+.prDaysText  { font-size: 13px; color: var(--color-ink-muted); font-weight: 500; }
+.prLopChip {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 700;
+    background: #fff5f5; color: #c53030; border: 1px solid #fed7d7;
+}
+.prOkChip {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 700;
+    background: #f0fff4; color: #276749; border: 1px solid #c6f6d5;
+}
+
+/* ── Status chips ──────────────────────────────────────────────────────── */
+.prChipDraft {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700;
+    background: var(--color-warning-light); color: var(--color-warning-text); border: 1px solid #fde68a;
+}
+.prChipDone {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700;
+    background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8;
+}
+.prChipLocked {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 700;
+    background: #f0fff4; color: #276749; border: 1px solid #c6f6d5;
+}
+
+/* ── Actions cell ──────────────────────────────────────────────────────── */
+.prActionsRow {
+    display: flex; align-items: center; gap: 6px; justify-content: flex-end;
+}
+.prDetailsBtn {
+    padding: 6px 14px; border-radius: 6px;
+    border: 1px solid #d1d9e0; background: var(--color-surface);
+    font-size: 12px; font-weight: 600; color: var(--color-ink);
+    cursor: pointer; transition: all 0.12s; white-space: nowrap;
+}
+.prDetailsBtn:hover {
+    border-color: var(--color-primary); color: var(--color-primary); background: #f0f1ff;
+}
+.prKebab {
+    width: 30px; height: 30px; border-radius: 6px;
+    border: 1px solid #d1d9e0; background: var(--color-surface);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-ink-muted); cursor: pointer; transition: all 0.12s;
+}
+.prKebab:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+/* Kebab dropdown */
+.prKebabMenu {
+    position: absolute; right: 0; top: calc(100% + 4px); z-index: 200;
+    background: var(--color-surface); border: 1px solid var(--color-hairline);
+    border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    min-width: 190px; padding: 4px 0; overflow: hidden;
+}
+.prKebabItem {
+    width: 100%; padding: 9px 14px; text-align: left; border: none;
+    background: none; cursor: pointer; font-size: 13px; font-weight: 500;
+    display: flex; align-items: center; gap: 9px; color: var(--color-ink);
+    transition: background 0.1s;
+}
+.prKebabItem:hover { background: var(--color-surface-page); }
+.prKebabDanger { color: var(--color-danger); }
+.prKebabDanger:hover { background: var(--color-danger-light); }
+.prKebabDivider { height: 1px; background: var(--color-surface-sunken); margin: 4px 0; }
+.prKebabLocked { padding: 10px 14px; font-size: 12px; color: var(--color-ink-muted); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PAYSLIP DRAWER  —  right-side slide-in panel (Razorpay / Zoho pattern)
+═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes prSlideIn {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+@keyframes prFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.psOverlay {
+    position: fixed; inset: 0; z-index: 1200;
+    background: rgba(15, 23, 42, 0.45);
+    animation: prFadeIn 0.2s ease;
+}
+
+.psDrawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: 460px; z-index: 1201;
+    background: var(--color-surface);
+    box-shadow: -4px 0 40px rgba(0,0,0,0.15);
+    display: flex; flex-direction: column;
+    animation: prSlideIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* ── Drawer header ─────────────────────────────────────────────────────── */
+.psHead {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 12px;
+    flex-shrink: 0;
+}
+.psEmpRow   { display: flex; align-items: center; gap: 14px; }
+.psBigAvatar {
+    flex-shrink: 0;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #764ba2 100%);
+    color: #fff; font-weight: 900; font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+}
+.psEmpDetails { display: flex; flex-direction: column; gap: 3px; }
+.psEmpName    { font-size: 17px; font-weight: 700; color: var(--color-ink); margin: 0; }
+.psEmpMeta    { font-size: 12px; color: var(--color-ink-muted); }
+.psHeadRight  { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.psPeriodBadge {
+    font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+    background: #ede9fe; color: #6d28d9; letter-spacing: 0.02em;
+}
+.psClose {
+    width: 30px; height: 30px; border-radius: 6px;
+    border: 1px solid var(--color-hairline); background: var(--color-surface-page);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-ink-muted); cursor: pointer; transition: all 0.12s;
+}
+.psClose:hover { background: var(--color-danger-light); color: var(--color-danger); border-color: var(--color-danger-light); }
+
+/* ── Attendance strip ──────────────────────────────────────────────────── */
+.psAttendStrip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: #fafbfc; border-bottom: 1px solid #f1f5f9;
+    flex-shrink: 0;
+}
+.psAttendItem {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 12px 8px; gap: 3px;
+    border-right: 1px solid #f1f5f9;
+}
+.psAttendItem:last-child { border-right: none; }
+.psAttendLabel {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--color-ink-muted);
+}
+.psAttendVal { font-size: 18px; font-weight: 800; color: var(--color-ink); }
+
+/* ── Scrollable body ───────────────────────────────────────────────────── */
+.psBody {
+    flex: 1; overflow-y: auto;
+    padding: 0;
+}
+
+/* Pay component section */
+.psSection { border-bottom: 1px solid #f1f5f9; }
+
+.psSectionHead {
+    display: flex; align-items: center; gap: 8px;
+    padding: 14px 24px 10px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--color-ink-muted);
+}
+.psSectionHeadRed { color: var(--color-danger); }
+
+/* Individual pay component row */
+.psCompRow {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 24px;
+    border-top: 1px solid #f8fafc;
+    transition: background 0.1s;
+}
+.psCompRow:hover { background: var(--color-surface-page); }
+.psCompLabel { font-size: 13px; color: var(--color-ink); }
+.psCompAmt   {
+    font-size: 13px; font-weight: 600; color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+}
+.psCompAmtRed { color: var(--color-danger); }
+
+/* Section total row */
+.psSectionTotal {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 24px;
+    background: #f7f9fc;
+    border-top: 1px solid #e8edf2;
+}
+.psSectionTotalLabel {
+    font-size: 12px; font-weight: 700; color: var(--color-ink);
+    text-transform: uppercase; letter-spacing: 0.04em;
+}
+.psSectionTotalAmt {
+    font-size: 14px; font-weight: 800; color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+}
+.psSectionTotalAmtRed { color: var(--color-danger); }
+
+/* ── Net Pay footer ────────────────────────────────────────────────────── */
+.psFooter {
+    flex-shrink: 0;
+    padding: 16px 24px;
+    border-top: 1px solid #e8edf2;
+    background: var(--color-surface);
+}
+.psCalcLine {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 0; font-size: 13px; color: var(--color-ink-muted);
+}
+.psCalcLine span:last-child {
+    font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.psNetLine {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px; padding: 14px 18px; border-radius: 8px;
+    background: var(--color-success-light); border: 1px solid #86efac;
+}
+.psNetLine span:first-child {
+    font-size: 12px; font-weight: 800; color: var(--color-success-text);
+    letter-spacing: 0.08em; text-transform: uppercase;
+}
+.psNetLine span:last-child {
+    font-size: 22px; font-weight: 900; color: var(--color-success);
+    font-variant-numeric: tabular-nums;
+}

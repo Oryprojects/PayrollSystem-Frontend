@@ -1,0 +1,674 @@
+.container {
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+    color: var(--color-ink);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+}
+
+.subtitle {
+    color: var(--color-ink-muted);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.actionsBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.viewToggle {
+    display: inline-flex;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.toggleBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.toggleBtn .material-icons {
+    font-size: 18px;
+}
+
+.activeToggle {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+}
+
+.actionButtons {
+    display: flex;
+    gap: 12px;
+}
+
+.resetBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink-muted);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.resetBtn .material-icons {
+    font-size: 16px;
+}
+
+.resetBtn:hover {
+    background: var(--color-surface-page);
+}
+
+.generateBtn {
+    background: var(--color-danger);
+    color: white;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.generateBtn:hover {
+    background: var(--color-danger);
+}
+
+.formSection {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.cardTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    color: var(--color-ink);
+}
+
+.cardHeaderFlex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.uploadSection {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hiddenInput {
+    display: none;
+}
+
+.uploadBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    border: 1px dashed var(--color-primary-light);
+    border-radius: 8px;
+    background: var(--color-primary-light);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.uploadBox:hover {
+    background: var(--color-primary-light);
+    border-color: #93c5fd;
+}
+
+.uploadInfo {
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+}
+
+.uploadInfo strong {
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+}
+
+.uploadInfo p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.monthSection {
+    text-align: right;
+}
+
+.monthSection label {
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.monthVal {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.grid1 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.grid2Split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    row-gap: 16px;
+    margin-bottom: 0px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.inputGroup label {
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+    font-weight: 500;
+}
+
+.input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--color-surface-page);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--color-ink);
+    outline: none;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    border-color: var(--color-hairline);
+    background: var(--color-surface);
+}
+
+.inputWithIcon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.inputWithIcon input {
+    padding-right: 36px;
+}
+
+.inputWithIcon span {
+    position: absolute;
+    right: 12px;
+    font-size: 18px;
+    color: var(--color-ink-muted);
+    pointer-events: none;
+}
+
+/* Income Details Grid */
+.incomeGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.incomeCol {
+    display: flex;
+    flex-direction: column;
+}
+
+.colTitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+    color: var(--color-ink);
+}
+
+.payItems {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payItemRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inputLabel {
+    flex: 2;
+    padding: 10px 14px;
+    background: var(--color-surface-page);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--color-ink);
+    outline: none;
+}
+
+.inputValue {
+    flex: 1;
+    padding: 10px 14px;
+    background: var(--color-surface-page);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--color-ink);
+    outline: none;
+}
+
+.inputLabel:focus,
+.inputValue:focus {
+    border-color: var(--color-hairline);
+    background: var(--color-surface);
+}
+
+.removeBtn {
+    background: transparent;
+    border: none;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.removeBtn:hover {
+    color: var(--color-danger);
+}
+
+.removeBtn .material-icons {
+    font-size: 16px;
+}
+
+.addBtn {
+    background: transparent;
+    border: none;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-top: 4px;
+}
+
+.addBtn:hover {
+    text-decoration: underline;
+}
+
+/* ════════════════════════════════════════════════════════════
+   PREVIEW / PRINT SECTION MATCHING MOCKUP
+════════════════════════════════════════════════════════════ */
+.previewSection {
+    background: var(--color-surface-sunken);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    padding: 40px;
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.payslipPaper {
+    background: var(--color-surface);
+    width: 210mm;
+    /* A4 Width */
+    padding: 40px 50px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    font-family: 'Inter', sans-serif;
+    color: var(--color-ink);
+    box-sizing: border-box;
+}
+
+.psHeaderContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.psHeaderLeft {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.psLogo {
+    max-width: 140px;
+    max-height: 70px;
+    object-fit: contain;
+}
+
+.psCompanyName {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--color-primary-hover);
+    /* Deep blue to match mockup if no logo */
+    margin: 0;
+}
+
+.psHeaderRight {
+    text-align: right;
+}
+
+.psTitle {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--color-ink);
+    margin: 0 0 4px 0;
+    letter-spacing: 0.5px;
+}
+
+.psMonth {
+    font-size: 14px;
+    color: var(--color-ink-muted);
+    margin: 0;
+}
+
+.psAddressRow {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--color-ink-muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.psAddressLine {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+}
+
+.psContactLine {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 20px;
+    /* Aligns with text if icon is ~16px */
+}
+
+.psIcon {
+    font-size: 16px;
+    color: var(--color-ink-muted);
+    margin-top: 1px;
+}
+
+.psDividerDark {
+    border: none;
+    border-top: 2px solid var(--color-ink);
+    margin: 0 0 25px 0;
+}
+
+.psInfoSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 25px;
+}
+
+.psInfoCol {
+    display: flex;
+    flex-direction: column;
+}
+
+.psSectionHeader {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-primary-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-hairline);
+    margin-bottom: 12px;
+}
+
+.psInfoGrid {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    row-gap: 10px;
+    font-size: 13px;
+}
+
+.psInfoLabel {
+    color: var(--color-ink-muted);
+}
+
+.psInfoValue {
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.psDividerLight {
+    border: none;
+    border-top: 1px solid var(--color-hairline);
+    margin: 0 0 20px 0;
+}
+
+.psTableContainer {
+    border: 1px solid var(--color-hairline);
+    border-radius: 4px;
+    margin-bottom: 0px;
+}
+
+.psTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.psTable th {
+    background: var(--color-surface-page);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-ink);
+    text-transform: uppercase;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-hairline);
+    text-align: left;
+}
+
+.psTable td {
+    font-size: 13px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--color-hairline);
+    border-right: 1px solid var(--color-hairline);
+    color: var(--color-ink-muted);
+}
+
+.psTable td:nth-child(2),
+.psTable td:nth-child(4) {
+    border-right: 1px solid var(--color-hairline);
+    /* Add border between Earnings/Deds columns */
+}
+
+.psTable td:last-child {
+    border-right: none;
+}
+
+.psTableRow:last-child td {
+    border-bottom: none;
+}
+
+.psTable th.rightAlign,
+.psTable td.rightAlign {
+    text-align: right;
+}
+
+.psTable td.rightAlign {
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.psTableFooterRow td {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px 16px;
+    color: var(--color-ink);
+    border-top: 2px solid var(--color-ink) !important;
+    /* Thick top border for totals */
+    border-bottom: 2px solid var(--color-ink) !important;
+    background: transparent;
+}
+
+.psTableFooterRow td.rightAlign {
+    font-size: 14px;
+}
+
+.psNetPayRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 16px;
+    border: 1px solid var(--color-hairline);
+    border-top: none;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    background: var(--color-surface);
+}
+
+.psNetPayLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.psNetPayLabel {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.psNetPayWordsLabel {
+    font-size: 10px;
+    color: var(--color-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+}
+
+.psNetPayWords {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.psNetPayAmountBox {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--color-primary-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.psFooterNote {
+    margin-top: 30px;
+    font-size: 11.5px;
+    color: var(--color-ink-muted);
+}
+
+/* Helper for grayed out zeroes */
+.zeroAmount {
+    color: var(--color-ink-muted);
+    font-weight: 400 !important;
+}
+
+.printBtnWrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+    width: 210mm;
+}
+
+.printBtn {
+    background: var(--color-sidebar);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.printBtn:hover {
+    background: var(--color-sidebar);
+}

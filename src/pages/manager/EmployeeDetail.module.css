@@ -1,0 +1,243 @@
+/* Employee Detail Styles */
+.container {
+    padding: 0;               /* mainContent in DashboardLayout provides outer spacing */
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: transparent;
+    padding-bottom: 3rem;     /* visual breathing room at bottom */
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.backButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    transition: all 0.2s;
+}
+
+.backButton:hover {
+    background: var(--color-surface-page);
+    border-color: var(--color-hairline);
+    color: var(--color-ink);
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.banner {
+    background: linear-gradient(135deg, var(--color-brand-amber) 0%, #f59e0bdd 100%);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+.profileInfo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.avatarContainer {
+    position: relative;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 600;
+    color: white;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    background-size: cover;
+    background-position: center;
+}
+
+.nameSection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.name {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    color: white;
+}
+
+.subtitle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 0;
+    color: white;
+}
+
+.statusBadge {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status.active {
+    background: var(--color-success-light);
+    color: var(--color-success-text);
+}
+
+.status.inactive {
+    background: var(--color-danger-light);
+    color: var(--color-danger-text);
+}
+
+
+.sectionsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 24px;
+}
+
+.section {
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--color-hairline);
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.sectionTitleGroup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sectionTitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-ink);
+    padding: 8px 0;
+}
+
+/* Loading and Error States */
+.loadingState,
+.errorState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    gap: 16px;
+}
+
+.loadingState p,
+.errorState p {
+    font-size: 16px;
+    color: var(--color-ink-muted);
+    margin: 0;
+}
+
+.backBtn {
+    padding: 10px 24px;
+    background: var(--color-primary);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.backBtn:hover {
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sectionsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .fieldGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}

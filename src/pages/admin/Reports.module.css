@@ -1,0 +1,233 @@
+/* Reports.module.css — Reports & Compliance Page */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    height: 100%;
+    overflow-y: auto;
+    padding-bottom: 40px;
+}
+
+/* ── Page Header ─────────────────────────────────────────────────────────── */
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.pageTitle {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0 0 4px 0;
+}
+
+.pageSubtitle {
+    color: var(--color-ink-muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.headerBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-success-light);
+    border: 1px solid #bbf7d0;
+    color: var(--color-success);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ── Section ─────────────────────────────────────────────────────────────── */
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sectionHeader h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+/* ── Cards Grid ──────────────────────────────────────────────────────────── */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* ── Individual Card ─────────────────────────────────────────────────────── */
+.card {
+    background: var(--color-surface);
+    border-radius: 14px;
+    border: 1px solid var(--color-hairline);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.cardIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cardIcon .material-icons {
+    font-size: 22px;
+}
+
+.cardTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.cardDesc {
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+}
+
+/* ── Filters ─────────────────────────────────────────────────────────────── */
+.filters {
+    display: flex;
+    gap: 10px;
+}
+
+.select {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--color-ink);
+    background: var(--color-surface-page);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+.select:focus {
+    border-color: var(--color-ink-muted);
+}
+
+/* ── Download Button ─────────────────────────────────────────────────────── */
+.downloadBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 4px;
+}
+
+.downloadBtn:hover:not(:disabled) {
+    opacity: 0.88;
+    transform: scale(0.99);
+}
+
+.downloadBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.downloadBtn .material-icons {
+    font-size: 18px;
+}
+
+/* ── Spinner ─────────────────────────────────────────────────────────────── */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Toast ───────────────────────────────────────────────────────────────── */
+.toastContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideIn 0.25s ease;
+    min-width: 280px;
+}
+
+.toast.success { background: var(--color-success); }
+.toast.error   { background: var(--color-danger); }
+
+.toast .material-icons { font-size: 18px; }
+
+@keyframes slideIn {
+    from { transform: translateX(60px); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 680px) {
+    .grid        { grid-template-columns: 1fr; }
+    .pageHeader  { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .headerBadge { display: none; }
+}

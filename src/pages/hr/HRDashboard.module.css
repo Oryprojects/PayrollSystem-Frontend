@@ -1,0 +1,269 @@
+/* HRDashboard.module.css */
+.dashboard {
+    padding: 0;             /* mainContent in DashboardLayout already adds 2rem padding */
+    background-color: var(--color-surface-page);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.header {
+    margin-bottom: 32px;
+}
+
+.welcome {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+}
+
+/* Quick Actions */
+.quickActions {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.actionBtn {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.actionBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-color: var(--color-hairline);
+    color: var(--color-ink);
+}
+
+/* Stats */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.statCard {
+    background: var(--color-surface);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.2s;
+}
+
+.statCard:hover {
+    transform: translateY(-2px);
+}
+
+.statHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.statIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.statValue {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+}
+
+.statLabel {
+    color: var(--color-ink-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* Charts / Content Row */
+.row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.card {
+    background: var(--color-surface);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--color-hairline);
+    display: flex;
+    flex-direction: column;
+}
+
+.cardHeader {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cardHeader h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.cardAction {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cardContent {
+    padding: 24px;
+    max-height: 380px;      /* activate the overflow-y: auto scroll */
+    overflow-y: auto;
+}
+
+/* List Items */
+.listItem {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f8fafc;
+}
+
+.listItem:last-child {
+    border-bottom: none;
+}
+
+.itemAvatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    margin-right: 16px;
+    font-size: 0.9rem;
+}
+
+.itemInfo {
+    flex: 1;
+}
+
+.itemName {
+    font-weight: 600;
+    color: var(--color-ink);
+    display: block;
+}
+
+.itemSub {
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+}
+
+.dateBadge {
+    padding: 4px 8px;
+    background: var(--color-surface-sunken);
+    color: var(--color-ink-muted);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Colors */
+.violet {
+    background: #f5f3ff;
+    color: var(--color-primary);
+}
+
+.indigo {
+    background: var(--color-primary-light);
+    color: var(--color-primary-hover);
+}
+
+.emerald {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.amber {
+    background: var(--color-warning-light);
+    color: var(--color-brand-amber-deep);
+}
+
+.pink {
+    background: #fdf2f8;
+    color: #db2777;
+}
+
+/* Skeletons */
+.skeletonContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skeletonValue {
+    height: 36px;
+    width: 60%;
+    background: linear-gradient(90deg, var(--color-hairline) 25%, var(--color-hairline) 50%, var(--color-hairline) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 6px;
+}
+
+.skeletonLabel {
+    height: 16px;
+    width: 80%;
+    background: linear-gradient(90deg, var(--color-hairline) 25%, var(--color-hairline) 50%, var(--color-hairline) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 4px;
+}
+
+.skeletonChart {
+    background: linear-gradient(90deg, var(--color-hairline) 25%, var(--color-hairline) 50%, var(--color-hairline) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 50%;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}

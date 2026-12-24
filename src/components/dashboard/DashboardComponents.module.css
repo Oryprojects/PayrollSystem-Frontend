@@ -1,0 +1,222 @@
+.card {
+    background: var(--color-surface);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 24px;
+}
+
+.payRunCard {
+    background: var(--color-warning-light);
+    border: 1px solid #fed7aa;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.titleRow h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-brand-amber-deep);
+}
+
+.statusBadge {
+    background: var(--color-brand-amber);
+    color: white;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.viewBtn {
+    background: var(--color-danger);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.metricsGrid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.metric label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.metric small {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Summary Cards specific */
+.summaryContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.cardTitle {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.row label {
+    color: var(--text-secondary);
+}
+
+.row span {
+    font-weight: 500;
+}
+
+.totalRow {
+    border-top: 1px solid var(--border-color);
+    margin-top: 16px;
+    padding-top: 16px;
+    font-weight: 600;
+}
+
+/* Action Board specific */
+.actionBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.actionBtn:hover {
+    background: var(--color-surface-page);
+    border-color: var(--color-hairline);
+}
+
+.actionBtn span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.taskItem {
+    background: var(--color-surface-page);
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    border-left: 3px solid transparent;
+}
+
+.taskPending {
+    border-left-color: var(--color-brand-amber);
+}
+
+.taskOverdue {
+    border-left-color: var(--color-danger);
+}
+
+.taskHeader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.taskStatus {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.chartContainer {
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding-top: 20px;
+}
+
+.barGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 40px;
+}
+
+.bar {
+    width: 100%;
+    background: var(--color-danger);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.3s;
+}
+
+.barLabel {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .summaryContainer {
+        grid-template-columns: 1fr 1fr;
+        /* 2 columns on tablet */
+    }
+}
+
+@media (max-width: 768px) {
+    .summaryContainer {
+        grid-template-columns: 1fr;
+        /* Stack vertically on mobile */
+    }
+
+    .statsRow {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Action Board Grid Layout */
+.actionBoardGrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .actionBoardGrid {
+        grid-template-columns: 1fr;
+    }
+}

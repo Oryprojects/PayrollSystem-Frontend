@@ -1,0 +1,361 @@
+/* ── Paper ─────────────────────────────────────────────────────────────────── */
+.payslipPaper {
+    position: relative;
+    background-color: #ffffff;
+    /* Faint black-&-white neural-heads watermark (baked grayscale + 12% alpha) */
+    background-image: url('/payslip-watermark.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    width: 210mm;
+    padding: 22px 36px 24px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #0f172a;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.psHeaderContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.psHeaderLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #ffffff;
+}
+
+/* /payslip-logo.png is a 600×180 canvas, but the visible logo graphic only
+   spans rows 32-146 (115px) — the rest is transparent padding baked into the
+   file. Simply setting height:56px (like the full-bleed ISO badge) left ~65px
+   of that box empty, so the VISIBLE logo read as noticeably shorter than the
+   ISO badge despite both boxes being 56px tall (QA: "ISO and Company logo are
+   at same height"). Scale the whole image up by 56/115 so the CONTENT band
+   itself is 56px, then clip the now-oversized padding with an overflow:hidden
+   frame — the frame is what actually occupies the 56px header band. */
+.psLogoFrame {
+    height: 56px;
+    width: 292px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 4px;
+}
+.psLogo {
+    position: absolute;
+    top: -15.6px;
+    left: 0;
+    height: 87.7px;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: left top;
+    display: block;
+    background: #ffffff;
+    /* Makes any dark/black JPEG background invisible on white paper */
+    mix-blend-mode: multiply;
+}
+
+/* Wordmark fallback when no logo image */
+.psCompanyWordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    margin-bottom: 4px;
+}
+
+.psCompanyPrimary {
+    font-size: 26px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: 1px;
+}
+
+.psCompanyAccent {
+    font-size: 26px;
+    font-weight: 900;
+    color: #f59e0b;
+    letter-spacing: 1px;
+}
+
+.psTagline {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.psAddressBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11.5px;
+    color: #475569;
+}
+
+.psAddressLine {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    line-height: 1.5;
+}
+
+.psContactLine {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin-top: 2px;
+}
+
+.psContactItem {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    color: #475569;
+}
+
+.psHeaderRight {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    /* Same 56px band as the company logo on the left, so the PAYSLIP title and
+       the ISO badge sit on the logo's centerline (same height across the header). */
+    height: 56px;
+}
+
+.psTitleBlock {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ISO 27001:2022 certification badge — top-right corner of the payslip */
+.psIsoBadge {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.psTitle {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.psMonth {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* ── Divider ───────────────────────────────────────────────────────────────── */
+.psDividerDark {
+    border: none;
+    border-top: 2px solid #0f172a;
+    margin: 0 0 14px 0;
+}
+
+/* ── Employee / Payment Info ───────────────────────────────────────────────── */
+.psInfoSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 14px;
+}
+
+.psInfoCol {
+    display: flex;
+    flex-direction: column;
+}
+
+.psSectionHeader {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 7px;
+}
+
+.psInfoGrid {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    row-gap: 5px;
+    font-size: 11.5px;
+}
+
+.psInfoLabel {
+    color: #64748b;
+    font-weight: 400;
+}
+
+.psInfoValue {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* ── Earnings / Deductions Table ───────────────────────────────────────────── */
+.psTableContainer {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+
+.psTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.psTable thead tr {
+    background: #f8fafc;
+}
+
+.psTable th {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0f172a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #cbd5e1;
+    text-align: left;
+}
+
+/* Vertical divider between earn-amount and deductions columns */
+.psTable th:nth-child(2),
+.psTable td:nth-child(2) {
+    border-right: 1px solid #cbd5e1;
+}
+
+.psTable td {
+    font-size: 11.5px;
+    padding: 5px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.psTable td:last-child {
+    border-right: none;
+}
+
+.psTableRow:last-child td {
+    border-bottom: none;
+}
+
+.psEarnLabel {
+    color: #334155;
+}
+
+.psDeduLabel {
+    color: #334155;
+}
+
+.rightAlign {
+    text-align: right;
+}
+
+/* Totals row */
+.psTableFooterRow td {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+    padding: 8px 12px;
+    border-top: 2px solid #0f172a !important;
+    border-bottom: 2px solid #0f172a !important;
+    background: transparent;
+}
+
+/* ── Net Pay ───────────────────────────────────────────────────────────────── */
+.psNetPayRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-top: none;
+}
+
+.psNetPayLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.psNetPayLabel {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.psNetPayWordsLabel {
+    font-size: 9px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-top: 3px;
+}
+
+.psNetPayWords {
+    font-size: 11px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.psNetPayAmountBox {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────────── */
+.psFooterNote {
+    margin-top: 14px;
+    font-size: 10.5px;
+    color: #94a3b8;
+    text-align: left;
+}
+
+/* ── Zero amounts (shown greyed out) ───────────────────────────────────────── */
+.zeroAmount {
+    color: #94a3b8 !important;
+    font-weight: 400 !important;
+}
+
+/* ── Print ─────────────────────────────────────────────────────────────────── */
+@media print {
+    @page {
+        size: A4 portrait;
+        /* Zero margins removes the browser-injected header/footer
+           (date, time, URL, page number). Inner padding is applied
+           on the paper element instead. */
+        margin: 0;
+    }
+
+    .payslipPaper {
+        box-shadow: none;
+        margin: 0;
+        /* Replace @page margin with padding so content isn't flush to edge */
+        padding: 12mm 16mm;
+        width: 210mm;
+        min-height: unset;
+        max-height: 297mm;
+        overflow: hidden;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+        /* Ensure the watermark background actually prints */
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

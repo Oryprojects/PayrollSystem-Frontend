@@ -1,0 +1,119 @@
+/* BulkPayslipPreview.module.css */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0 0 4px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--color-ink-muted);
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.backBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink-muted);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.backBtn:hover {
+    background: var(--color-surface-page);
+    border-color: var(--color-hairline);
+}
+
+.printBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+.printBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+.payslipsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.payslipWrapper {
+    /* Each payslip gets its own page when printing */
+    break-inside: avoid;
+    page-break-after: always;
+}
+
+.payslipWrapper:last-child {
+    page-break-after: avoid;
+}
+
+/* ── Print Styles ── */
+@media print {
+    .container {
+        gap: 0;
+    }
+
+    /* Hide everything that's not the printable area */
+    .header {
+        display: none !important;
+    }
+
+    .payslipsContainer {
+        gap: 0;
+    }
+
+    .payslipWrapper {
+        page-break-after: always;
+        break-after: page;
+        margin: 0;
+    }
+
+    .payslipWrapper:last-child {
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+}

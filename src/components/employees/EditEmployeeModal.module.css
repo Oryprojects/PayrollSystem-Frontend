@@ -1,0 +1,149 @@
+.eemOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1.5rem;
+}
+.eemBox {
+    position: relative;
+    background: var(--color-surface);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border-top: 4px solid var(--color-primary-hover);
+}
+.eemTopBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px 18px;
+    background: linear-gradient(135deg, #0f1f40 0%, #1e3a6e 100%);
+    flex-shrink: 0;
+}
+.eemTopBar h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #f0f6ff !important;
+    margin: 0;
+}
+.eemCloseBtn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    padding: 7px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.eemCloseBtn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+.eemBody {
+    flex: 1;
+    overflow-y: auto;
+    background: #f8fafd;
+    padding: 0;
+}
+.eemBlock {
+    margin: 16px 24px !important;
+    background: var(--color-surface) !important;
+    border-radius: 12px !important;
+    border: 1px solid #e8edf5 !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+}
+.eemBlock::before {
+    display: none !important;
+    content: none !important;
+}
+.eemBlockTitle {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #1e3a6e !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    margin: 0 !important;
+    padding: 10px 18px !important;
+    background: #eef4ff !important;
+    border-bottom: 1px solid #dde8f5 !important;
+}
+.eemGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px 18px;
+    padding: 18px;
+}
+.eemField {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.eemField label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+.eemField input,
+.eemField select,
+.eemField textarea {
+    padding: 10px 13px !important;
+    background: var(--color-surface) !important;
+    border: 1.5px solid var(--color-hairline) !important;
+    border-radius: 10px !important;
+    color: var(--color-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    font-family: inherit !important;
+}
+.eemField input:focus,
+.eemField select:focus,
+.eemField textarea:focus {
+    outline: none !important;
+    border-color: var(--color-primary-hover) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+.eemField input:disabled,
+.eemField select:disabled {
+    background: #f1f5fb !important;
+    color: var(--color-ink-muted) !important;
+    cursor: not-allowed !important;
+}
+.eemField textarea {
+    resize: vertical;
+    min-height: 76px;
+    line-height: 1.5;
+}
+.eemErr {
+    font-size: 11px;
+    color: var(--color-danger);
+    font-weight: 600;
+}
+.eemBottom {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e8edf5;
+    background: #f8fafd;
+    flex-shrink: 0;
+}
+@media (max-width: 640px) {
+    .eemBox { max-height: 100dvh; border-radius: 0; }
+    .eemGrid { grid-template-columns: 1fr; }
+    .eemBlock { margin: 12px 12px !important; }
+}

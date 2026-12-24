@@ -1,0 +1,326 @@
+/* Header.module.css */
+.header {
+    height: 64px;
+    background-color: white;
+    border-bottom: 1px solid var(--color-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.header h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.menuBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 16px;
+    display: none;
+    color: var(--color-ink-muted);
+}
+
+.searchBar {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-hairline);
+    width: 280px;
+    margin-right: 24px;
+}
+
+.searchBar span {
+    font-size: 20px;
+    color: var(--color-ink-muted);
+    margin-right: 8px;
+}
+
+.searchBar input {
+    background: none;
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    color: var(--color-ink);
+    box-shadow: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.searchBar input::placeholder {
+    color: var(--color-ink-muted);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.iconBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-ink-muted);
+    position: relative;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iconBtn:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+}
+
+.activeIcon {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: var(--color-danger);
+    color: white;
+    font-size: 0.7rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border: 2px solid white;
+}
+
+.pdivider {
+    width: 1px;
+    height: 24px;
+    background: var(--color-hairline);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    position: relative;
+}
+
+.profile:hover {
+    background: var(--color-surface-sunken);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-hover));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+}
+
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    line-height: 1.2;
+}
+
+.role {
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+}
+
+/* Dropdowns */
+.dropdown {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--color-hairline);
+    width: 400px;
+    z-index: 50;
+    overflow: hidden;
+    animation: slideDown 0.2s ease-out;
+}
+
+.dropdownTitle {
+    padding: 16px;
+    border-bottom: 1px solid var(--color-surface-sunken);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clearBtn {
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.dropdownContent {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.notificationItem {
+    padding: 16px;
+    border-bottom: 1px solid var(--color-surface-sunken);
+    display: flex;
+    gap: 12px;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.notificationItem:hover {
+    background: var(--color-surface-sunken);
+}
+
+.notificationItem.unread {
+    background: var(--color-primary-light);
+}
+
+.notifIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notifIcon span {
+    font-size: 18px;
+}
+
+.notifContent h4 {
+    margin: 0 0 4px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.notifContent p {
+    margin: 0 0 4px 0;
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+    line-height: 1.4;
+}
+
+.notifTime {
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+}
+
+.profileDropdown {
+    width: 220px;
+    padding: 8px;
+}
+
+.profileItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: var(--color-ink-muted);
+    font-size: 0.95rem;
+    width: 100%;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.profileItem:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+}
+
+.profileItem.logout {
+    color: var(--color-danger);
+}
+
+.profileItem.logout:hover {
+    background: var(--color-danger-light);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .menuBtn {
+        display: block;
+    }
+
+    .searchBar {
+        display: none;
+    }
+
+    .name,
+    .role {
+        display: none;
+    }
+
+    .header {
+        padding: 0 16px;
+    }
+
+    .dropdown {
+        width: 90vw;
+        right: -100%;
+        /* Adjust if needed, or keep right: 0 and ensure parent is relative */
+        left: 50%;
+        transform: translateX(-50%);
+        top: 110%;
+    }
+}

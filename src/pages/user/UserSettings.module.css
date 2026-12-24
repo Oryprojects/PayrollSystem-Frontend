@@ -1,0 +1,294 @@
+/* UserSettings.module.css - Standardized Layout (Cult Edition) */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+    height: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* 1. Header Section - Fixed */
+.header {
+    flex-shrink: 0;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 24px;
+}
+
+/* 2. Content Area - Scrollable */
+.contentArea {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
+    padding: 32px;
+    height: fit-content;
+}
+
+/* Dark Mode toggle (body.dark-theme, see index.css) sets --color-ink to a
+   light color, but this card's background/border were hardcoded to white —
+   text became near-invisible light-gray-on-white the moment Dark Mode was
+   switched on. Override to the dark surface token so the card actually
+   retheme's instead of silently staying a white glass panel. */
+:global(body.dark-theme) .card {
+    background: rgba(21, 27, 40, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sectionHeader {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+
+.settingRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.settingRow:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.settingInfo h4 {
+    margin: 0 0 4px 0;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.settingDesc {
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+}
+
+/* Toggle Switch */
+.toggleSwitch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.toggleSwitch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-hairline);
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--color-surface);
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background-color: var(--color-sidebar);
+}
+
+input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+/* Buttons & Inputs */
+.changePassBtn {
+    background: transparent;
+    border: 1px solid var(--color-hairline);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.changePassBtn:hover {
+    background: var(--color-surface-page);
+    color: var(--color-ink);
+    border-color: var(--color-ink-muted);
+}
+
+.selectInput {
+    padding: 8px 12px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.selectInput:hover {
+    border-color: var(--color-hairline);
+}
+
+.fullWidth {
+    grid-column: span 2;
+}
+
+/* Privacy Section */
+.privacyGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.privacyItem {
+    background: var(--color-surface-page);
+    padding: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.privacyItem:hover {
+    background: var(--color-surface-sunken);
+    border-color: var(--color-hairline);
+    transform: translateY(-2px);
+}
+
+.privacyTitle {
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+}
+
+.privacyDesc {
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+}
+
+/* Footer */
+.footer {
+    border-top: 1px solid var(--color-hairline);
+    padding-top: 24px;
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.saveBtn {
+    background-color: #000000;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.saveBtn:hover {
+    background-color: var(--color-sidebar);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.saveBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.resetBtn {
+    background: transparent;
+    color: var(--color-ink-muted);
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.resetBtn:hover {
+    color: var(--color-ink);
+    background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fullWidth {
+        grid-column: span 1;
+    }
+
+    .privacyGrid {
+        grid-template-columns: 1fr;
+    }
+}

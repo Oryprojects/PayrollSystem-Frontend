@@ -1,0 +1,190 @@
+/* UserDashboard.module.css */
+.dashboard {
+    padding: 0;             /* mainContent in DashboardLayout already adds 2rem padding */
+    background-color: var(--color-surface-page);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.header {
+    margin-bottom: 32px;
+}
+
+.welcome {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.card {
+    background: var(--color-surface);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-hairline);
+    display: flex;
+    flex-direction: column;
+}
+
+.cardHeader {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--color-hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cardHeader h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.cardAction {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cardContent {
+    padding: 24px;
+}
+
+/* Stats Logic for Employee */
+.balanceGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.balanceCard {
+    background: var(--color-surface-page);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--color-hairline);
+}
+
+.balanceValue {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 4px;
+}
+
+.balanceLabel {
+    color: var(--color-ink-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Salary Preview */
+.salaryCard {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+    color: white;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-primary);
+}
+
+.salaryHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.amount {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.salaryDetails {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.detailItem span {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.detailItem strong {
+    font-size: 1.1rem;
+}
+
+/* List Items */
+.listItem {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.itemIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+}
+
+.itemInfo {
+    flex: 1;
+}
+
+.itemName {
+    font-weight: 600;
+    color: var(--color-ink);
+    display: block;
+}
+
+.itemSub {
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+}
+
+/* Progress Bar */
+.progressContainer {
+    width: 100%;
+    background: var(--color-surface-sunken);
+    border-radius: 99px;
+    height: 8px;
+    margin-top: 8px;
+}
+
+.progressBar {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+}

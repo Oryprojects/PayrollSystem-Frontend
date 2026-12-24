@@ -1,0 +1,100 @@
+/* Standard Layout based on PayRunDetails baseline */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+    width: 100%;
+    /* Inherits overflow: hidden from App main */
+}
+
+/* 1. Header Section - Fixed */
+.header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pageTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+    color: var(--text-primary, #1e293b);
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary, #64748b);
+    margin-top: 4px;
+}
+
+/* 2. Controls / Fixed Summary Section */
+/* These take up natural height but don't scroll with content */
+.fixedSection {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 3. Responsive Grid for Metrics/Cards */
+/* Used in Fixed Section OR Content Area */
+.grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* 4. Scrollable Content Area - Fills remaining space */
+.contentArea {
+    flex: 1;
+    overflow-y: auto;
+    /* Internal scrolling */
+    min-height: 0;
+    /* Vital for flex nested scrolling */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Standard Card Style for consistency */
+.card {
+    background: white;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    padding: 16px;
+    /* Optional: shadow? PayRunDetails summary doesn't have shadow, just border */
+}
+
+/* Table Card Wrapper - matches PayRunDetails.tableCard */
+.tableCard {
+    background: white;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 8px;
+    flex: 1;
+    overflow: auto;
+    /* The card itself scrolls if it contains a massive table */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

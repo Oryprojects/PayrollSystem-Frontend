@@ -1,0 +1,593 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* ── Brand: "Aspiring Intelligence" (blue + amber, from the Ory Folks logo) ── */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* sidebar — brand navy */
+  --color-sidebar:             #0C1C36;
+  --color-sidebar-hover:       #14294a;
+  --color-sidebar-border:      rgba(255,255,255,0.06);
+  --color-sidebar-text:        rgba(255,255,255,0.55);
+  --color-sidebar-text-hover:  rgba(255,255,255,0.85);
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-active-bg:   rgba(27,111,194,0.20);
+  --color-sidebar-active-bd:   rgba(245,166,35,0.55);   /* amber active edge */
+
+  /* brand */
+  --color-brand-blue:        #1B6FC2;
+  --color-brand-blue-strong: #0E4E96;
+  --color-brand-blue-bright: #3AA0E8;
+  --color-brand-amber:       #F5A623;
+  --color-brand-amber-deep:  #ED7B2F;
+
+  /* primary (alias → brand blue, so existing usages shift automatically) */
+  --color-primary:        #1B6FC2;
+  --color-primary-hover:  #0E4E96;
+  --color-primary-light:  #E8F1FB;
+  --color-primary-border: #BBD7F1;
+
+  /* surface & ink */
+  --color-surface:        #FFFFFF;
+  --color-surface-page:   #F7F8FB;
+  --color-surface-sunken: #EEF1F6;
+  --color-ink:            #0B1B33;
+  --color-ink-muted:      #5B6B82;
+  --color-hairline:       #E6EAF1;
+
+  /* status */
+  --color-success:        #0FA47F;
+  --color-success-light:  #DCFAF1;
+  --color-success-border: #A7E8D5;
+  --color-success-text:   #065F46;
+
+  --color-warning:        #E8A317;
+  --color-warning-light:  #FEF3D7;
+  --color-warning-border: #FBE3A6;
+  --color-warning-text:   #78350F;
+
+  --color-danger:         #E5484D;
+  --color-danger-light:   #FCE5E6;
+  --color-danger-border:  #F6BDBF;
+  --color-danger-text:    #991B1B;
+
+  --color-info:           #1B6FC2;
+  --color-info-light:     #E8F1FB;
+  --color-info-border:    #BBD7F1;
+  --color-info-text:      #0E4E96;
+
+  /* border radius */
+  --radius-card: 16px;
+  --radius-btn:  10px;
+  --radius-pill: 9999px;
+
+  /* shadows (blue-tinted ambient) */
+  --shadow-card:       0 1px 2px rgba(11,27,51,0.04), 0 4px 16px rgba(11,27,51,0.06);
+  --shadow-card-hover: 0 8px 28px rgba(27,111,194,0.12);
+  --shadow-amber:      0 6px 20px rgba(245,166,35,0.28);
+  --shadow-primary:    0 2px 8px rgba(27,111,194,0.25);
+
+  /* signature gradient (hairlines/edges only) */
+  --gradient-brand: linear-gradient(135deg, #1B6FC2 0%, #F5A623 100%);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-surface-page);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    @apply bg-background text-foreground;
+  }
+
+  /* Token-driven form defaults — adapt automatically to the active role world */
+  input[type="text"], input[type="email"], input[type="password"],
+  input[type="number"], input[type="date"], input[type="tel"],
+  input[type="search"], textarea, select {
+    border: 1.5px solid var(--color-hairline);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus,
+  input[type="number"]:focus, input[type="date"]:focus, input[type="tel"]:focus,
+  input[type="search"]:focus, textarea:focus, select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+    outline: none;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--color-ink-muted);
+  }
+  /* Display font for headings — the signature "Aspiring Intelligence" character */
+  h1, h2, h3, .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.font-data { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+.page-enter { animation: pageEnter 0.2s ease both; }
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #F7F8FB;
+  --foreground: #0B1B33;
+  --card: #ffffff;
+  --card-foreground: #0B1B33;
+  --popover: #ffffff;
+  --popover-foreground: #0B1B33;
+  --primary: #1B6FC2;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: #E8F1FB;
+  --accent-foreground: #0E4E96;
+  --destructive: #E5484D;
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: #1B6FC2;
+  --chart-1: #1B6FC2;
+  --chart-2: #0FA47F;
+  --chart-3: #F5A623;
+  --chart-4: #3AA0E8;
+  --chart-5: #E5484D;
+  --radius: 0.625rem;
+  --sidebar: #0C1C36;
+  --sidebar-foreground: rgba(255,255,255,0.82);
+  --sidebar-primary: #1B6FC2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(27,111,194,0.20);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255,255,255,0.06);
+  --sidebar-ring: #F5A623;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+/* ============================================================================
+   THE FOUR WORLDS - role-scoped theme overrides (docs/REDESIGN.md role theming)
+
+   The app shell (DashboardLayout) sets data-role="admin|hr|manager|employee"
+   on <html>. Every token below cascades to ALL features inside that role's
+   portal - pages, modals, toasts, charts, wizards - because components consume
+   tokens (var(--color-*)), never raw hex. Status semantics (success/warning/
+   danger) stay universal across worlds.
+
+     admin    -> "Command Center"  dark navy, blue-bright + amber accents
+     hr       -> "People First"    warm cream, terracotta + amber
+     manager  -> "Operations Deck" cool steel, deep teal + cyan
+     employee -> "My Workspace"    light fresh, green + sky
+   ========================================================================== */
+
+/* -- ADMIN: Command Center (light content, dark sidebar + blue accent) -------
+   Content surfaces are LIGHT (dark ink) so every feature screen — whether it was
+   built light-first or token-driven — stays readable. The signature dark navy
+   sidebar + blue/amber accent are retained for the Command Center identity. */
+[data-role="admin"] {
+  --color-primary:        #1B6FC2;
+  --color-primary-hover:  #0E4E96;
+  --color-primary-light:  #E8F1FB;
+  --color-primary-border: #BBD7F1;
+
+  --color-surface:        #FFFFFF;
+  --color-surface-page:   #F7F8FB;
+  --color-surface-sunken: #EEF1F6;
+  --color-ink:            #0B1B33;
+  --color-ink-muted:      #5B6B82;
+  --color-hairline:       #E6EAF1;
+
+  /* Dark sidebar retained for identity */
+  --color-sidebar:             #070F1F;
+  --color-sidebar-hover:       #0E1D38;
+  --color-sidebar-border:      rgba(255, 255, 255, 0.07);
+  --color-sidebar-text:        rgba(255, 255, 255, 0.62);
+  --color-sidebar-text-hover:  rgba(255, 255, 255, 0.92);
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-active-bg:   rgba(58, 160, 232, 0.22);
+  --color-sidebar-active-bd:   rgba(245, 166, 35, 0.65);
+
+  /* status — readable on light surfaces */
+  --color-success:        #0FA47F;
+  --color-success-light:  #DCFAF1;
+  --color-success-border: #A7E8D5;
+  --color-success-text:   #065F46;
+  --color-warning:        #E8A317;
+  --color-warning-light:  #FEF3D7;
+  --color-warning-border: #FBE3A6;
+  --color-warning-text:   #78350F;
+  --color-danger:         #E5484D;
+  --color-danger-light:   #FCE5E6;
+  --color-danger-border:  #F6BDBF;
+  --color-danger-text:    #991B1B;
+  --color-info:           #1B6FC2;
+  --color-info-light:     #E8F1FB;
+  --color-info-border:    #BBD7F1;
+  --color-info-text:      #0E4E96;
+
+  --shadow-card:       0 1px 2px rgba(11,27,51,0.04), 0 4px 16px rgba(11,27,51,0.06);
+  --shadow-card-hover: 0 8px 28px rgba(27,111,194,0.12);
+  --shadow-primary:    0 2px 8px rgba(27,111,194,0.25);
+  --gradient-brand:    linear-gradient(135deg, #1B6FC2 0%, #F5A623 100%);
+
+  /* shadcn / chart layer — light */
+  --background: #F7F8FB;          --foreground: #0B1B33;
+  --card: #FFFFFF;                --card-foreground: #0B1B33;
+  --popover: #FFFFFF;             --popover-foreground: #0B1B33;
+  --primary: #1B6FC2;             --primary-foreground: #FFFFFF;
+  --accent: #E8F1FB;              --accent-foreground: #0E4E96;
+  --muted: #EEF1F6;               --muted-foreground: #5B6B82;
+  --border: #E6EAF1;              --input: #E6EAF1;
+  --ring: #1B6FC2;
+  --chart-1: #1B6FC2; --chart-2: #F5A623; --chart-3: #0FA47F;
+  --chart-4: #38BDF8; --chart-5: #E5484D;
+  /* sidebar (shadcn) retained dark */
+  --sidebar: #070F1F;             --sidebar-foreground: rgba(255,255,255,0.82);
+  --sidebar-primary: #3AA0E8;     --sidebar-accent: rgba(58,160,232,0.22);
+  --sidebar-border: rgba(255,255,255,0.07); --sidebar-ring: #F5A623;
+}
+
+/* -- HR: People First (the warm world) -------------------------------------- */
+[data-role="hr"] {
+  --color-primary:        #C05621;
+  --color-primary-hover:  #9C4118;
+  --color-primary-light:  #FAEBDF;
+  --color-primary-border: #EFCFB2;
+
+  --color-surface:        #FFFFFF;
+  --color-surface-page:   #FBF7F1;
+  --color-surface-sunken: #F4ECE1;
+  --color-ink:            #2C1E12;
+  --color-ink-muted:      #8B7361;
+  --color-hairline:       #ECDFD0;
+
+  --color-sidebar:             #2B1A10;
+  --color-sidebar-hover:       #3A2517;
+  --color-sidebar-border:      rgba(255, 243, 234, 0.08);
+  --color-sidebar-text:        rgba(255, 243, 234, 0.60);
+  --color-sidebar-text-hover:  rgba(255, 243, 234, 0.88);
+  --color-sidebar-text-active: #FFF7F0;
+  --color-sidebar-active-bg:   rgba(192, 86, 33, 0.30);
+  --color-sidebar-active-bd:   rgba(245, 166, 35, 0.70);
+
+  --shadow-card:       0 1px 2px rgba(86, 45, 16, 0.05), 0 4px 16px rgba(86, 45, 16, 0.07);
+  --shadow-card-hover: 0 8px 28px rgba(192, 86, 33, 0.14);
+  --shadow-primary:    0 2px 8px rgba(192, 86, 33, 0.28);
+  --gradient-brand:    linear-gradient(135deg, #C05621 0%, #F5A623 100%);
+
+  --background: #FBF7F1;          --foreground: #2C1E12;
+  --card: #FFFFFF;                --card-foreground: #2C1E12;
+  --popover: #FFFFFF;             --popover-foreground: #2C1E12;
+  --primary: #C05621;             --primary-foreground: #FFFFFF;
+  --accent: #FAEBDF;              --accent-foreground: #9C4118;
+  --muted: #F4ECE1;               --muted-foreground: #8B7361;
+  --border: #ECDFD0;              --input: #ECDFD0;
+  --ring: #C05621;
+  --chart-1: #C05621; --chart-2: #F5A623; --chart-3: #0FA47F;
+  --chart-4: #D9777C; --chart-5: #8B7361;
+  --sidebar: #2B1A10;             --sidebar-foreground: rgba(255,243,234,0.85);
+  --sidebar-primary: #C05621;     --sidebar-accent: rgba(192,86,33,0.30);
+  --sidebar-border: rgba(255,243,234,0.08); --sidebar-ring: #F5A623;
+}
+
+/* -- MANAGER: Operations Deck (the cool analytical world) ------------------- */
+[data-role="manager"] {
+  --color-primary:        #0E7490;
+  --color-primary-hover:  #0A5469;
+  --color-primary-light:  #E0F2F6;
+  --color-primary-border: #ABD8E4;
+
+  --color-surface:        #FFFFFF;
+  --color-surface-page:   #F2F7F8;
+  --color-surface-sunken: #E5EEF0;
+  --color-ink:            #0C2429;
+  --color-ink-muted:      #527077;
+  --color-hairline:       #DBE7EA;
+
+  --color-sidebar:             #07242B;
+  --color-sidebar-hover:       #0C343D;
+  --color-sidebar-border:      rgba(255, 255, 255, 0.07);
+  --color-sidebar-text:        rgba(228, 245, 248, 0.60);
+  --color-sidebar-text-hover:  rgba(228, 245, 248, 0.88);
+  --color-sidebar-text-active: #F0FBFD;
+  --color-sidebar-active-bg:   rgba(34, 211, 238, 0.16);
+  --color-sidebar-active-bd:   rgba(34, 211, 238, 0.75);
+
+  --shadow-card:       0 1px 2px rgba(7, 36, 43, 0.05), 0 4px 16px rgba(7, 36, 43, 0.07);
+  --shadow-card-hover: 0 8px 28px rgba(14, 116, 144, 0.15);
+  --shadow-primary:    0 2px 8px rgba(14, 116, 144, 0.28);
+  --gradient-brand:    linear-gradient(135deg, #0E7490 0%, #22D3EE 100%);
+
+  --background: #F2F7F8;          --foreground: #0C2429;
+  --card: #FFFFFF;                --card-foreground: #0C2429;
+  --popover: #FFFFFF;             --popover-foreground: #0C2429;
+  --primary: #0E7490;             --primary-foreground: #FFFFFF;
+  --accent: #E0F2F6;              --accent-foreground: #0A5469;
+  --muted: #E5EEF0;               --muted-foreground: #527077;
+  --border: #DBE7EA;              --input: #DBE7EA;
+  --ring: #0E7490;
+  --chart-1: #0E7490; --chart-2: #22D3EE; --chart-3: #F5A623;
+  --chart-4: #0FA47F; --chart-5: #64748B;
+  --sidebar: #07242B;             --sidebar-foreground: rgba(228,245,248,0.85);
+  --sidebar-primary: #0E7490;     --sidebar-accent: rgba(34,211,238,0.16);
+  --sidebar-border: rgba(255,255,255,0.07); --sidebar-ring: #22D3EE;
+}
+
+/* -- EMPLOYEE: My Workspace (the light personal world) ---------------------- */
+[data-role="employee"] {
+  --color-primary:        #15803D;
+  --color-primary-hover:  #116532;
+  --color-primary-light:  #E6F5EB;
+  --color-primary-border: #B7E1C5;
+
+  --color-surface:        #FFFFFF;
+  --color-surface-page:   #F5FAF6;
+  --color-surface-sunken: #E8F2EB;
+  --color-ink:            #13291C;
+  --color-ink-muted:      #5E7A6A;
+  --color-hairline:       #DEEAE1;
+
+  --color-sidebar:             #0B2E1D;
+  --color-sidebar-hover:       #12402A;
+  --color-sidebar-border:      rgba(255, 255, 255, 0.07);
+  --color-sidebar-text:        rgba(231, 248, 238, 0.60);
+  --color-sidebar-text-hover:  rgba(231, 248, 238, 0.88);
+  --color-sidebar-text-active: #F2FCF6;
+  --color-sidebar-active-bg:   rgba(110, 231, 160, 0.16);
+  --color-sidebar-active-bd:   rgba(110, 231, 160, 0.75);
+
+  --shadow-card:       0 1px 2px rgba(11, 46, 29, 0.05), 0 4px 16px rgba(11, 46, 29, 0.07);
+  --shadow-card-hover: 0 8px 28px rgba(21, 128, 61, 0.14);
+  --shadow-primary:    0 2px 8px rgba(21, 128, 61, 0.28);
+  --gradient-brand:    linear-gradient(135deg, #15803D 0%, #38BDF8 100%);
+
+  --background: #F5FAF6;          --foreground: #13291C;
+  --card: #FFFFFF;                --card-foreground: #13291C;
+  --popover: #FFFFFF;             --popover-foreground: #13291C;
+  --primary: #15803D;             --primary-foreground: #FFFFFF;
+  --accent: #E6F5EB;              --accent-foreground: #116532;
+  --muted: #E8F2EB;               --muted-foreground: #5E7A6A;
+  --border: #DEEAE1;              --input: #DEEAE1;
+  --ring: #15803D;
+  --chart-1: #15803D; --chart-2: #38BDF8; --chart-3: #F5A623;
+  --chart-4: #0FA47F; --chart-5: #94A3B8;
+  --sidebar: #0B2E1D;             --sidebar-foreground: rgba(231,248,238,0.85);
+  --sidebar-primary: #15803D;     --sidebar-accent: rgba(110,231,160,0.16);
+  --sidebar-border: rgba(255,255,255,0.07); --sidebar-ring: #6EE7A0;
+}
+
+/* ============================================================================
+   Light-surface island — for feature screens that are designed light-first
+   (white cards, hardcoded slate text/inputs) and were NOT made world-aware.
+   In the dark ADMIN world such screens would otherwise inherit the near-white
+   ink tokens, making input text + placeholders invisible on their white fields.
+   Tagging the screen's root with `surface-light` resets the ink/surface tokens
+   to the neutral light scheme so the token-driven form defaults (text, and
+   `::placeholder` = --color-ink-muted) stay dark/readable on white. Token-aware
+   screens (e.g. Settings) are left untagged and keep their world theming.
+   ========================================================================== */
+.surface-light {
+  --color-surface:        #FFFFFF;
+  --color-surface-page:   #F7F8FB;
+  --color-surface-sunken: #EEF1F6;
+  --color-ink:            #0B1B33;
+  --color-ink-muted:      #5B6B82;
+  --color-hairline:       #E6EAF1;
+}
+
+/* ============================================================================
+   DARK MODE — body.dark-theme (UserSettings.jsx toggle, localStorage
+   ofps_dark_mode). Applied to <body>, one DOM level below the <html
+   data-role="..."> element that carries the four-worlds theming above, so
+   these overrides win for every descendant of body via normal custom-property
+   inheritance (nearest ancestor wins) regardless of which role world is
+   active. --color-sidebar* is left untouched (the sidebar is permanently dark
+   by design, see the four-worlds note above) and brand/gradient/shadow/radius
+   tokens are left untouched too. Components that consume var(--color-*)
+   retheme automatically.
+
+   Fixed 2026-08-31 (was the CLAUDE.md §11 dark-mode gap): the toggle only ever
+   applied THIS class, never Tailwind's `.dark` — so (a) every `dark:`-prefixed
+   utility class in the app was dead regardless of toggle state (gated by
+   `@custom-variant dark (&:is(.dark *))` at the top of this file), and (b) the
+   shadcn token set (--background/--card/--popover/--muted/--border/--input/
+   --accent, consumed by every shadcn component via Tailwind's config) had no
+   dark override at all — only the generic, brand-mismatched `.dark { }` block
+   above existed, and nothing ever applied it. The toggle (UserSettings.jsx)
+   now applies BOTH `dark-theme` and `dark` together, and the brand-matched
+   values below win over that generic `.dark` block for every property both
+   define — `body.dark-theme` (element+class) outranks a bare `.dark` (class
+   only) by CSS specificity regardless of source order. `.dark` still serves
+   as a fallback for tokens not listed here (--secondary, --destructive,
+   --ring, --chart-*, --sidebar-* — deliberately left as shadcn's defaults).
+   ========================================================================== */
+body.dark-theme {
+  --color-surface:        #151B28;
+  --color-surface-page:   #0D1220;
+  --color-surface-sunken: #1C2434;
+  --color-ink:            #E8ECF4;
+  --color-ink-muted:      #94A3B8;
+  --color-hairline:       #2A3548;
+
+  --color-success:        #34D399;
+  --color-success-light:  #113B2E;
+  --color-success-border: #1F5B45;
+  --color-success-text:   #6EE7B0;
+
+  --color-warning:        #FBBF24;
+  --color-warning-light:  #3D2E0A;
+  --color-warning-border: #5C4813;
+  --color-warning-text:   #FCD34D;
+
+  --color-danger:         #F87171;
+  --color-danger-light:   #3B1518;
+  --color-danger-border:  #5C2328;
+  --color-danger-text:    #FCA5A5;
+
+  --color-info:           #60A5FA;
+  --color-info-light:     #142A47;
+  --color-info-border:    #1F3E63;
+  --color-info-text:      #93C5FD;
+
+  /* shadcn/ui token set — brand-matched to the palette above rather than the
+     generic grays in the untouched .dark block. */
+  --background:            #0D1220;  --foreground:            #E8ECF4;
+  --card:                  #151B28;  --card-foreground:       #E8ECF4;
+  --popover:               #151B28;  --popover-foreground:    #E8ECF4;
+  --muted:                 #1C2434;  --muted-foreground:      #94A3B8;
+  --accent:                #1C2434;  --accent-foreground:     #E8ECF4;
+  --border:                #2A3548;  --input:                 #2A3548;
+}
+
+/* ============================================================================
+   RESPONSIVE FOUNDATION — opt-in utility classes (site-wide)
+
+   OPT-IN ONLY: nothing in the app references these classes yet, so appending
+   this block changes zero existing screens. A screen adopts responsiveness by
+   adding `rp-*` to an element. Breakpoints mirror src/hooks/useBreakpoint.js
+   (640 = mobile, 1024 = laptop) — keep the two in sync. The `!important` on the
+   mobile overrides is intentional: it lets these classes retrofit the many
+   inline-styled screens (a CSS `!important` beats a non-important inline style).
+   ========================================================================== */
+
+/* Centered page container with a sane max width + fluid padding. */
+.rp-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Auto-collapsing grids. Base = N columns; they step down on narrower screens. */
+.rp-grid-2,
+.rp-grid-3,
+.rp-grid-4 {
+  display: grid;
+  gap: 16px;
+}
+.rp-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rp-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rp-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ── Laptop-down (< 1024px) ─────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .rp-container { padding-inline: 1rem; }
+  .rp-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── Mobile (< 640px) ───────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .rp-container { padding-inline: 0.875rem; }
+  .rp-grid-2,
+  .rp-grid-3,
+  .rp-grid-4 { grid-template-columns: minmax(0, 1fr); }
+
+  /* Stack a horizontal flex row into a column. */
+  .rp-stack-sm { flex-direction: column !important; align-items: stretch !important; }
+  /* Force an element to full width (e.g. buttons, cards, inputs). */
+  .rp-full-sm { width: 100% !important; }
+  /* Hide non-essential elements on phones. */
+  .rp-hide-sm { display: none !important; }
+}

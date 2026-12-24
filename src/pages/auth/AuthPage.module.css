@@ -1,0 +1,1331 @@
+/* Scoped to Auth Page Container */
+.authContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    /* Fix: Take full width */
+    background: #0C1C36;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+.authContainer * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+/* Fix for Material Icons overwritten by universal selector */
+.authContainer i,
+.authContainer .material-icons {
+    font-family: 'Material Icons';
+    font-style: normal;
+    display: inline-block;
+    vertical-align: middle;
+    text-transform: none;
+}
+
+/* Footer Styles */
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #fff;
+}
+
+.footer a {
+    color: #3AA0E8;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    color: #00b8d4;
+}
+
+/* Auth Wrapper */
+.authWrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    /* Enlarged from 800px */
+    height: 600px;
+    /* Enlarged from 500px */
+    border: 2px solid #3AA0E8;
+    box-shadow: 0 0 25px #3AA0E8;
+    overflow: hidden;
+}
+
+/* ... (keep existing panel styles) ... */
+
+.welcomeSection h2 {
+    font-size: 32px;
+    /* Adjusted size */
+    line-height: 1.4;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, #3AA0E8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: none;
+    /* Removed uppercase for better readability of sentences */
+}
+
+.welcomeSection p {
+    font-size: 18px;
+    color: #e0e0e0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.authWrapper .backgroundShape {
+    position: absolute;
+    right: 0;
+    top: -5px;
+    height: 700px;
+    /* Increased to match container */
+    width: 900px;
+    /* Increased */
+    background: linear-gradient(45deg, #0C1C36, #3AA0E8);
+    transform: rotate(10deg) skewY(40deg);
+    transform-origin: bottom right;
+    transition: 1.5s ease;
+    transition-delay: 1.6s;
+}
+
+/* ... */
+
+.authWrapper .secondaryShape {
+    position: absolute;
+    left: 250px;
+    top: 100%;
+    height: 800px;
+    /* Increased */
+    width: 900px;
+    /* Increased */
+    background: #0C1C36;
+    border-top: 3px solid #3AA0E8;
+    transform: rotate(0deg) skewY(0deg);
+    transform-origin: bottom left;
+    transition: 1.5s ease;
+    transition-delay: .5s;
+}
+
+.authWrapper .credentialsPanel {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.credentialsPanel.signin {
+    left: 0;
+    padding: 0 40px;
+}
+
+.credentialsPanel.signin .slideElement {
+    transform: translateX(0%);
+    transition: .7s;
+    opacity: 1;
+}
+
+.credentialsPanel.signin .slideElement:nth-child(1) {
+    transition-delay: 2.1s;
+}
+
+.credentialsPanel.signin .slideElement:nth-child(2) {
+    transition-delay: 2.2s;
+}
+
+.credentialsPanel.signin .slideElement:nth-child(3) {
+    transition-delay: 2.3s;
+}
+
+.credentialsPanel.signin .slideElement:nth-child(4) {
+    transition-delay: 2.4s;
+}
+
+.credentialsPanel.signin .slideElement:nth-child(5) {
+    transition-delay: 2.5s;
+}
+
+.authWrapper.toggled .credentialsPanel.signin .slideElement {
+    transform: translateX(-120%);
+    opacity: 0;
+}
+
+.authWrapper.toggled .credentialsPanel.signin .slideElement:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.authWrapper.toggled .credentialsPanel.signin .slideElement:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.authWrapper.toggled .credentialsPanel.signin .slideElement:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+.authWrapper.toggled .credentialsPanel.signin .slideElement:nth-child(4) {
+    transition-delay: 0.3s;
+}
+
+.authWrapper.toggled .credentialsPanel.signin .slideElement:nth-child(5) {
+    transition-delay: 0.4s;
+}
+
+.credentialsPanel.signup {
+    right: 0;
+    padding: 0 60px;
+}
+
+.credentialsPanel.signup .slideElement {
+    transform: translateX(120%);
+    transition: .7s ease;
+    opacity: 0;
+    filter: blur(10px);
+}
+
+.credentialsPanel.signup .slideElement:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.credentialsPanel.signup .slideElement:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.credentialsPanel.signup .slideElement:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+.credentialsPanel.signup .slideElement:nth-child(4) {
+    transition-delay: 0.3s;
+}
+
+.credentialsPanel.signup .slideElement:nth-child(5) {
+    transition-delay: 0.4s;
+}
+
+.credentialsPanel.signup .slideElement:nth-child(6) {
+    transition-delay: 0.5s;
+}
+
+.authWrapper.toggled .credentialsPanel.signup .slideElement {
+    transform: translateX(0%);
+    opacity: 1;
+    filter: blur(0px);
+}
+
+.authWrapper.toggled .credentialsPanel.signup .slideElement:nth-child(1) {
+    transition-delay: 1.7s;
+}
+
+.authWrapper.toggled .credentialsPanel.signup .slideElement:nth-child(2) {
+    transition-delay: 1.8s;
+}
+
+.authWrapper.toggled .credentialsPanel.signup .slideElement:nth-child(3) {
+    transition-delay: 1.9s;
+}
+
+.authWrapper.toggled .credentialsPanel.signup .slideElement:nth-child(4) {
+    transition-delay: 1.9s;
+}
+
+.authWrapper.toggled .credentialsPanel.signup .slideElement:nth-child(5) {
+    transition-delay: 2.0s;
+}
+
+.authWrapper.toggled .credentialsPanel.signup .slideElement:nth-child(6) {
+    transition-delay: 2.1s;
+}
+
+.credentialsPanel h2 {
+    font-size: 32px;
+    text-align: center;
+    color: #fff !important;
+}
+
+.credentialsPanel p {
+    color: #cbd5e1 !important;
+}
+
+.credentialsPanel a {
+    color: #3AA0E8 !important;
+}
+
+.credentialsPanel .fieldWrapper {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin-top: 25px;
+}
+
+.fieldWrapper input {
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 2px solid rgba(255,255,255,0.8) !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    font-size: 16px !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    padding-right: 23px !important;
+    transition: border-color .5s !important;
+}
+
+.fieldWrapper input::placeholder {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.fieldWrapper input:focus::placeholder {
+    opacity: 0.5;
+}
+
+/* Keep placeholder-shown selector working: use a space as placeholder on inputs without one */
+.fieldWrapper input:not([placeholder]) {
+    /* fallback so :not(:placeholder-shown) still triggers when value is present */
+}
+
+/* Fix for browser autofill yellow background/border */
+.fieldWrapper input:-webkit-autofill,
+.fieldWrapper input:-webkit-autofill:hover,
+.fieldWrapper input:-webkit-autofill:focus,
+.fieldWrapper input:-webkit-autofill:active {
+    -webkit-text-fill-color: #fff !important;
+    transition: background-color 5000s ease-in-out 0s, color 5000s ease-in-out 0s !important;
+    caret-color: #fff !important;
+
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    color-scheme: light;
+
+    /* Aggressive reset */
+    border: 0 !important;
+    border-top: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 2px solid #fff !important;
+
+    outline: none !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    background-image: none !important;
+
+    background-color: transparent !important;
+}
+
+.fieldWrapper input:focus,
+.fieldWrapper input:valid,
+.fieldWrapper input:not(:placeholder-shown) {
+    border-bottom: 2px solid #3AA0E8 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    outline: none !important;
+}
+
+.fieldWrapper label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #fff;
+    transition: .5s;
+    pointer-events: none;
+}
+
+/* Float label up on focus, when valid, OR whenever user has typed anything */
+.fieldWrapper input:focus ~ label,
+.fieldWrapper input:valid ~ label,
+.fieldWrapper input:not(:placeholder-shown) ~ label {
+    top: -5px;
+    color: #3AA0E8;
+    font-size: 12px;
+}
+
+.fieldWrapper i {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    font-size: 18px;
+    transform: translateY(-50%);
+    color: #fff;
+}
+
+.fieldWrapper input:focus ~ i,
+.fieldWrapper input:valid ~ i,
+.fieldWrapper input:not(:placeholder-shown) ~ i {
+    color: #3AA0E8;
+}
+
+.roleSelect {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 2px solid #fff;
+    padding-right: 23px;
+    transition: .5s;
+    appearance: none;
+    /* Remove default arrow */
+    cursor: pointer;
+}
+
+.roleSelect:focus,
+.roleSelect:valid {
+    border-bottom: 2px solid #3AA0E8;
+}
+
+.roleSelect option {
+    background: #0C1C36;
+    /* Match container background */
+    color: #fff;
+    padding: 10px;
+}
+
+.submitButton {
+    position: relative;
+    width: 100%;
+    height: 45px;
+    background: transparent;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px solid #3AA0E8;
+    overflow: hidden;
+    z-index: 1;
+    margin-top: 20px;
+    /* Added spacing */
+}
+
+.submitButton::before {
+    content: "";
+    position: absolute;
+    height: 300%;
+    width: 100%;
+    background: linear-gradient(#1B6FC2, #F5A623, #1B6FC2, #F5A623);
+    top: -100%;
+    left: 0;
+    z-index: -1;
+    transition: .5s;
+}
+
+.submitButton:hover:before {
+    top: 0;
+}
+
+.switchLink {
+    font-size: 14px;
+    text-align: center;
+    margin: 20px 0 10px;
+}
+
+.switchLink a {
+    text-decoration: none;
+    color: #3AA0E8;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.switchLink a:hover {
+    text-decoration: underline;
+}
+
+.welcomeSection {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 5;
+}
+
+.welcomeSection.signin {
+    right: 0;
+    text-align: center;
+    /* Center alignment */
+    padding: 0 40px;
+    /* Symmetric padding */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Center horizontal flex items */
+}
+
+.welcomeSection.signin .slideElement {
+    transform: translateX(0);
+    transition: .7s ease;
+    opacity: 1;
+    filter: blur(0px);
+}
+
+.welcomeSection.signin .slideElement:nth-child(1) {
+    transition-delay: 2.0s;
+}
+
+.welcomeSection.signin .slideElement:nth-child(2) {
+    transition-delay: 2.1s;
+}
+
+.authWrapper.toggled .welcomeSection.signin .slideElement {
+    transform: translateX(120%);
+    opacity: 0;
+    filter: blur(10px);
+}
+
+.authWrapper.toggled .welcomeSection.signin .slideElement:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.authWrapper.toggled .welcomeSection.signin .slideElement:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+/* ─── ROOT CAUSE FIX: welcome container sits z-index:5 over the signup panel.
+   When toggled, its children slide away but the div itself stays blocking clicks.
+   Disable pointer events on the entire container once it's been toggled away. ─── */
+.authWrapper.toggled .welcomeSection.signin {
+    pointer-events: none;
+}
+
+
+.credentialsPanel.signin,
+.credentialsPanel.signup {
+    z-index: 2;
+    /* Bring forms to front */
+}
+
+/* Fix: Toggle pointer events to allow clicking underlying buttons */
+.credentialsPanel.signin {
+    pointer-events: auto;
+}
+
+.credentialsPanel.signup {
+    pointer-events: none;
+}
+
+.authWrapper.toggled .credentialsPanel.signin {
+    pointer-events: none;
+}
+
+.authWrapper.toggled .credentialsPanel.signup {
+    pointer-events: auto;
+}
+
+.welcomeSection.signup {
+    left: 0;
+    text-align: center;
+    /* Center alignment */
+    padding: 0 40px;
+    /* Symmetric padding */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Center horizontal flex items */
+    pointer-events: none;
+}
+
+.welcomeSection.signup button {
+    pointer-events: auto;
+    /* Enable clicks on the button */
+}
+
+.welcomeSection.signup .slideElement {
+    transform: translateX(-120%);
+    transition: .7s ease;
+    opacity: 0;
+    filter: blur(10px);
+    /* Fixed casing */
+}
+
+.welcomeSection.signup .slideElement:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.welcomeSection.signup .slideElement:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.authWrapper.toggled .welcomeSection.signup .slideElement {
+    transform: translateX(0%);
+    opacity: 1;
+    filter: blur(0);
+}
+
+.authWrapper.toggled .welcomeSection.signup .slideElement:nth-child(1) {
+    transition-delay: 1.7s;
+}
+
+.authWrapper.toggled .welcomeSection.signup .slideElement:nth-child(2) {
+    transition-delay: 1.8s;
+}
+
+.welcomeSection h2 {
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #ffffff, #3AA0E8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: none;
+    /* Better reading for long taglines */
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(58, 160, 232, 0.3);
+}
+
+.welcomeSection p {
+    font-size: 18px;
+    color: #e0e0e0 !important;
+    font-weight: 500;
+    line-height: 1.6;
+    -webkit-text-fill-color: #e0e0e0 !important;
+}
+
+.welcomeSection button {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    border-color: #fff !important;
+}
+
+.authWrapper .backgroundShape {
+    position: absolute;
+    right: 39px;
+    top: -5px;
+    height: 800px;
+    /* Enlarged */
+    width: 1000px;
+    /* Enlarged */
+    background: linear-gradient(45deg, #0C1C36, #3AA0E8);
+    transform: rotate(10deg) skewY(40deg);
+    transform-origin: bottom right;
+    transition: 1.5s ease;
+    transition-delay: 1.6s;
+}
+
+.authWrapper.toggled .backgroundShape {
+    transform: rotate(0deg) skewY(0deg);
+    transition-delay: .5s;
+}
+
+.authWrapper .secondaryShape {
+    position: absolute;
+    left: 320px;
+    top: 100%;
+    height: 800px;
+    /* Enlarged */
+    width: 1000px;
+    /* Enlarged */
+    background: #0C1C36;
+    border-top: 3px solid #3AA0E8;
+    transform: rotate(0deg) skewY(0deg);
+    transform-origin: bottom left;
+    transition: 1.5s ease;
+    transition-delay: .5s;
+}
+
+.authWrapper.toggled .secondaryShape {
+    transform: rotate(-11deg) skewY(-41deg);
+    transition-delay: 1.2s;
+}
+
+/* ===== EMAIL VERIFICATION SCREEN STYLES ===== */
+
+.verificationWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+}
+
+.verificationCard {
+    background: rgba(26, 26, 46, 0.95);
+    border: 2px solid #3AA0E8;
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    max-width: 550px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(58, 160, 232, 0.3);
+    animation: slideInScale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Underline inputs inside cards (forgot-password / reset) — same look as the
+   credentials panels, which scope .fieldWrapper under .credentialsPanel */
+.verificationCard .fieldWrapper {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 25px 0 5px;
+}
+
+/* ── Underline SELECT inside cards (security-question dropdowns) ─────────── */
+.verificationCard .selectField {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+    color: #fff;
+    font-size: 15px;
+    padding: 10px 0;
+    margin-top: 18px;
+    cursor: pointer;
+    appearance: none;
+    transition: .3s;
+}
+.verificationCard .selectField:focus,
+.verificationCard .selectField:valid {
+    border-bottom: 2px solid #3AA0E8;
+}
+.verificationCard .selectField option {
+    background: #0C1C36;
+    color: #fff;
+}
+
+/* ── Choose-verification-method option cards ─────────────────────────────── */
+.optionCard {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 2px solid rgba(58, 160, 232, 0.45);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 14px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .3s;
+}
+.optionCard:hover {
+    border-color: #3AA0E8;
+    box-shadow: 0 0 18px rgba(58, 160, 232, 0.35);
+}
+.optionCard i {
+    color: #3AA0E8;
+    font-size: 26px;
+}
+.optionCard small {
+    display: block;
+    color: #e0e0e0;
+    font-size: 12.5px;
+    margin-top: 2px;
+}
+
+/* ── Live password-rule checklist ────────────────────────────────────────── */
+.ruleChecklist {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    text-align: left;
+}
+.ruleChecklist li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #e0e0e0;
+    margin-top: 6px;
+}
+.ruleChecklist li i {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.45);
+}
+.ruleChecklist li.ruleOk {
+    color: #7ee3a3;
+}
+.ruleChecklist li.ruleOk i {
+    color: #7ee3a3;
+}
+
+/* Inside the app (employee Settings) the card follows the app's theme, so the list does too. */
+.ruleChecklist.ruleChecklistInApp li,
+.ruleChecklist.ruleChecklistInApp li i {
+    color: var(--color-ink-muted);
+}
+.ruleChecklist.ruleChecklistInApp li.ruleOk,
+.ruleChecklist.ruleChecklistInApp li.ruleOk i {
+    color: var(--color-success);
+}
+
+/* The first sign-in "Set your own password" box is white but sits inside the dark sign-in page, whose
+   `.authContainer *` rule paints everything white: a new employee could not see what they typed, nor
+   the rules still to be met. The box gets its own dark text. */
+.authContainer .pwCard input {
+    color: #0f172a;
+    -webkit-text-fill-color: #0f172a;
+    caret-color: #0f172a;
+    background: #fff;
+}
+.authContainer .pwCard input::placeholder {
+    color: #64748b;
+    -webkit-text-fill-color: #64748b;
+}
+.authContainer .pwCard .ruleChecklist li {
+    color: #475569;
+}
+.authContainer .pwCard .ruleChecklist li i {
+    color: #94a3b8;
+}
+.authContainer .pwCard .ruleChecklist li.ruleOk,
+.authContainer .pwCard .ruleChecklist li.ruleOk i {
+    color: #15803d;
+}
+.pwBox {
+    position: relative;
+}
+.authContainer .pwEye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+.authContainer .pwEye i {
+    color: #64748b;
+    font-size: 20px;
+}
+
+/* Two-column variant for the fixed-height Sign Up card (see PasswordRuleChecklist). */
+.ruleChecklist.ruleChecklistCompact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+    margin-top: 8px;
+}
+.ruleChecklist.ruleChecklistCompact li {
+    font-size: 11.5px;
+    gap: 5px;
+    margin-top: 3px;
+}
+.ruleChecklist.ruleChecklistCompact li i {
+    font-size: 14px;
+}
+/* Below 768px the card is height:auto and stacked, so there is room for one column. */
+@media (max-width: 768px) {
+    .ruleChecklist.ruleChecklistCompact {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* A disabled Sign In / Sign Up button while its request is in flight. */
+.submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ── Resend countdown text ───────────────────────────────────────────────── */
+.countdownText {
+    color: #3AA0E8;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+@keyframes slideInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.verificationHeader {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.emailIcon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #3AA0E8, #0099cc);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(58, 160, 232, 0.7);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(58, 160, 232, 0);
+    }
+}
+
+.emailIcon i {
+    font-size: 40px;
+    color: #fff;
+}
+
+.verificationHeader h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #fff, #3AA0E8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.verificationHeader p {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0.5rem 0;
+}
+
+.verificationHeader strong {
+    display: block;
+    font-size: 16px;
+    color: #3AA0E8;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+.codeInputContainer {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 2rem 0 1.5rem;
+}
+
+.codeInput {
+    width: 55px;
+    height: 65px;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.codeInput:focus {
+    border-color: #3AA0E8;
+    background: rgba(58, 160, 232, 0.1);
+    box-shadow: 0 0 15px rgba(58, 160, 232, 0.3);
+    transform: scale(1.05);
+}
+
+.codeInput:valid {
+    border-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.errorMessage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(244, 67, 54, 0.1);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    border-radius: 8px;
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-bottom: 1rem;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+.errorMessage i {
+    font-size: 18px;
+    color: #ff6b6b;
+}
+
+.verifyButton {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.verifyButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.resendSection {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.resendSection p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.75rem;
+}
+
+.resendButton {
+    background: transparent;
+    border: none;
+    color: #3AA0E8;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.resendButton:hover {
+    background: rgba(58, 160, 232, 0.1);
+    transform: translateY(-2px);
+}
+
+.resendButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.backButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.backButton:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.backButton i {
+    font-size: 20px;
+}
+
+/* Tablet & Mobile Responsive Styles */
+@media (max-width: 950px) {
+    .authWrapper {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .authContainer {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .footer {
+        margin-top: 20px;
+        font-size: 13px;
+    }
+
+    .authWrapper {
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        min-height: 500px;
+        flex-direction: column;
+        border-radius: 10px;
+    }
+
+    .authWrapper .credentialsPanel,
+    .welcomeSection {
+        width: 100%;
+        position: relative;
+    }
+
+    .credentialsPanel.signin,
+    .credentialsPanel.signup {
+        padding: 30px 20px;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: auto;
+    }
+
+    .credentialsPanel.signin {
+        display: flex;
+        animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .credentialsPanel.signup {
+        display: none;
+    }
+
+    .authWrapper.toggled .credentialsPanel.signin {
+        display: none;
+        animation: fadeOutDown 0.6s ease forwards;
+    }
+
+    .authWrapper.toggled .credentialsPanel.signup {
+        display: flex;
+        animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .credentialsPanel.signin .slideElement,
+    .credentialsPanel.signup .slideElement {
+        transform: translateY(0);
+        opacity: 1;
+        filter: blur(0);
+        animation: slideInUp 0.5s ease forwards;
+    }
+
+    .credentialsPanel.signin .slideElement:nth-child(1),
+    .credentialsPanel.signup .slideElement:nth-child(1) {
+        animation-delay: 0.1s;
+        opacity: 0;
+    }
+
+    .credentialsPanel.signin .slideElement:nth-child(2),
+    .credentialsPanel.signup .slideElement:nth-child(2) {
+        animation-delay: 0.2s;
+        opacity: 0;
+    }
+
+    .credentialsPanel.signin .slideElement:nth-child(3),
+    .credentialsPanel.signup .slideElement:nth-child(3) {
+        animation-delay: 0.3s;
+        opacity: 0;
+    }
+
+    .credentialsPanel.signin .slideElement:nth-child(4),
+    .credentialsPanel.signup .slideElement:nth-child(4) {
+        animation-delay: 0.4s;
+        opacity: 0;
+    }
+
+    .credentialsPanel.signin .slideElement:nth-child(5),
+    .credentialsPanel.signup .slideElement:nth-child(5) {
+        animation-delay: 0.5s;
+        opacity: 0;
+    }
+
+    .credentialsPanel.signup .slideElement:nth-child(6) {
+        animation-delay: 0.6s;
+        opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeOutDown {
+        from {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        to {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+    }
+
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .welcomeSection {
+        display: none;
+    }
+
+    .credentialsPanel h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .authWrapper .backgroundShape,
+    .authWrapper .secondaryShape {
+        display: none;
+    }
+
+    .fieldWrapper {
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .authWrapper {
+        border-width: 1px;
+    }
+
+    .credentialsPanel.signin,
+    .credentialsPanel.signup {
+        padding: 20px 15px;
+    }
+
+    .credentialsPanel h2 {
+        font-size: 24px;
+    }
+
+    .fieldWrapper input,
+    .fieldWrapper label {
+        font-size: 14px;
+    }
+
+    .submitButton {
+        font-size: 14px;
+        height: 40px;
+        margin-top: 15px;
+    }
+
+    .switchLink {
+        font-size: 13px;
+        margin-top: 15px;
+    }
+}
+
+/* ── Verification-card screens on small phones (OTP / forgot / reset / done) ──
+   The Sign In / Sign Up split is already handled above. This targets ONLY the
+   centered .verificationCard shell, which previously had no small-phone rule.
+   Goal: the 6-box OTP row fits a 320px viewport with no horizontal scroll. */
+@media (max-width: 480px) {
+    .verificationCard {
+        padding: 2rem 1rem;      /* was 3rem 2.5rem — more content width + breathing room */
+        border-radius: 16px;     /* was 20px */
+    }
+
+    /* 6 boxes (34px) + 5 gaps (4px) ≈ 224px — fits the card content box on a
+       true 320px-wide screen (verified) as well as 360px, with zero overflow. */
+    .codeInputContainer {
+        gap: 4px;                /* was 12px */
+    }
+    .codeInput {
+        width: 34px;             /* was 55px */
+        height: 46px;            /* was 65px */
+        font-size: 20px;         /* was 28px */
+    }
+
+    /* Keep the password rule-checklist compact and within the card width. */
+    .ruleChecklist li {
+        font-size: 12px;         /* was 13px */
+    }
+}

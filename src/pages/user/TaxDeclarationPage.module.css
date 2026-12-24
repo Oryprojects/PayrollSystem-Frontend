@@ -1,0 +1,481 @@
+/* ── Page ────────────────────────────────────────────────────────────────── */
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: var(--color-ink);
+}
+
+.pageHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.pageTitle {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-ink);
+    margin: 0;
+}
+
+.fyTag {
+    background: var(--color-primary-light);
+    color: var(--color-primary-hover);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 3px 10px;
+    border: 1px solid var(--color-primary-light);
+}
+
+.pageSubtitle {
+    font-size: 13.5px;
+    color: var(--color-ink-muted);
+    margin: 0 0 24px;
+}
+
+/* ── Two-column layout ───────────────────────────────────────────────────── */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* ── Form column ─────────────────────────────────────────────────────────── */
+.formCol {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ── Section ─────────────────────────────────────────────────────────────── */
+.section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    padding: 22px 24px;
+}
+
+.sectionTitle {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--color-primary-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 0 0 14px;
+}
+
+.sectionNote {
+    font-size: 12.5px;
+    color: var(--color-ink-muted);
+    margin: -8px 0 16px;
+}
+
+/* ── Regime cards ────────────────────────────────────────────────────────── */
+.regimeRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.regimeCard {
+    position: relative;
+    border: 2px solid var(--color-hairline);
+    border-radius: 12px;
+    padding: 18px 16px 16px;
+    cursor: pointer;
+    background: var(--color-surface-page);
+    text-align: left;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.regimeCard:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.12);
+    transform: translateY(-1px);
+}
+
+/* Locked: the regime choice is saved for the FY — read as fixed data, not an
+   open control. No hover lift, no pointer cursor, dimmed hairline border. */
+.regimeCardLocked {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.regimeCardLocked:hover {
+    border-color: var(--color-hairline);
+    box-shadow: none;
+    transform: none;
+}
+
+.regimeCardLocked.regimeCardActive {
+    opacity: 1;
+}
+
+/* The regime you are not on: pressing it opens the request to HR for it. */
+.regimeCardRequestable {
+    cursor: pointer;
+    opacity: 0.85;
+}
+
+.regimeCardActive {
+    background: var(--color-primary-light);
+    box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.regimeCardNew.regimeCardActive { border-color: var(--color-primary); }
+.regimeCardOld.regimeCardActive { border-color: var(--color-primary); background: #faf5ff; }
+
+.regimeBadge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-primary-hover);
+    background: var(--color-primary-light);
+    border-radius: 8px;
+    padding: 2px 7px;
+}
+
+.regimeCardOld .regimeBadge {
+    color: #6d28d9;
+    background: #ede9fe;
+}
+
+.regimeIcon {
+    font-size: 22px;
+    margin-bottom: 2px;
+}
+
+.regimeTitle {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-ink);
+}
+
+.regimeSubtitle {
+    font-size: 11.5px;
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+}
+
+.regimeCheck {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-primary-hover);
+}
+
+.regimeCardOld .regimeCheck { color: var(--color-primary); }
+
+.regimeLockedTag {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+}
+
+/* ── Field groups ────────────────────────────────────────────────────────── */
+.fieldGroup {
+    margin-bottom: 20px;
+}
+
+.fieldGroup:last-of-type { margin-bottom: 0; }
+
+.groupLabel {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* ── Individual field ────────────────────────────────────────────────────── */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fieldLabel {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--color-ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fieldCap {
+    font-size: 10px;
+    color: var(--color-ink-muted);
+    font-weight: 400;
+}
+
+.fieldInput {
+    border: 1.5px solid var(--color-hairline);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.fieldInput:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.fieldHint {
+    font-size: 10.5px;
+    color: var(--color-ink-muted);
+}
+
+.fieldInputError,
+.fieldInputError:focus {
+    border-color: var(--color-danger, #dc2626);
+}
+
+.fieldInputError:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.fieldError {
+    margin-top: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--color-danger, #dc2626);
+}
+
+.blockedNote {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-danger, #dc2626);
+}
+
+/* ── Checkbox row ────────────────────────────────────────────────────────── */
+.checkRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--color-ink);
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.checkBox {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ── Save button ─────────────────────────────────────────────────────────── */
+.saveBtn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-hover));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    cursor: pointer;
+    transition: opacity 0.15s, box-shadow 0.15s;
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.3);
+}
+
+.saveBtn:hover:not(:disabled) {
+    opacity: 0.92;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4);
+}
+
+.saveBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.savedNote {
+    font-size: 11px;
+    color: var(--color-ink-muted);
+    text-align: center;
+    margin: 4px 0 0;
+}
+
+/* ── Preview column ──────────────────────────────────────────────────────── */
+.previewCol {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 24px;
+}
+
+.preview {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.previewTitle {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--color-primary-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+}
+
+.previewRegimeTag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--color-primary-hover);
+    background: var(--color-primary-light);
+    border-radius: 20px;
+    padding: 2px 9px;
+    margin-bottom: 14px;
+    border: 1px solid var(--color-primary-light);
+}
+
+.previewRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--color-ink-muted);
+    padding: 6px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.previewRow:last-of-type { border-bottom: none; }
+
+.previewRowBold {
+    font-weight: 700;
+    color: var(--color-ink);
+    padding: 8px 0;
+}
+
+.previewAccent { color: var(--color-ink); }
+
+.previewGreen {
+    color: var(--color-success);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.previewRate {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--color-ink-muted);
+    text-align: right;
+}
+
+.previewLoading {
+    background: var(--color-surface-page);
+    border: 1px dashed var(--color-hairline);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-ink-muted);
+}
+
+/* ── Note box ────────────────────────────────────────────────────────────── */
+.noteBox {
+    background: var(--color-warning-light);
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.noteTitle {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-warning-text);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.noteList {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 11.5px;
+    color: var(--color-warning-text);
+    line-height: 1.7;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .previewCol { position: static; }
+    .regimeRow { grid-template-columns: 1fr; }
+    .fieldGrid { grid-template-columns: 1fr; }
+}
+
+/* ── HRA working (BUG-007) ───────────────────────────────────────────────── */
+.previewStale { opacity: 0.6; transition: opacity 0.15s; }
+.previewUpdating { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--color-ink-muted); }
+
+.hraWorking {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--color-hairline);
+}
+.hraWorkingTitle {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--color-ink);
+}
+.hraWorkingSub {
+    font-size: 11px;
+    color: var(--color-ink-muted);
+    margin: 2px 0 6px;
+}
+.hraLimiting {
+    font-weight: 700;
+    color: var(--color-ink);
+}
+.hraAppliesTag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--color-success);
+    background: var(--color-success-light);
+}
+.hraVerdict {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background: var(--color-primary-light);
+    border: 1px solid var(--color-hairline);
+}

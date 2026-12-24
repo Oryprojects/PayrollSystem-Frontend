@@ -1,0 +1,233 @@
+/* UserPayslips.module.css - Standardized Layout */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+}
+
+/* 1. Header Section - Fixed */
+.header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 24px;
+}
+
+/* 2. Fixed Controls / Tools */
+.viewToggle {
+    flex-shrink: 0;
+    background: var(--color-surface-sunken);
+    padding: 4px;
+    border-radius: 8px;
+    display: inline-flex;
+    margin-bottom: 24px;
+    align-self: flex-start;
+    /* Don't stretch */
+}
+
+.toggleBtn {
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.toggleBtn.active {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.downloadAllBtn {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 3. Content Area - Scrollable */
+.contentArea {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Grid Layout (Card View) */
+.payslipGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.payslipCard {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.payslipCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-color: var(--color-hairline);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.month {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.date {
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+}
+
+.statusBadge {
+    background: var(--color-success-light);
+    color: var(--color-success-text);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.amountSection {
+    margin: 8px 0;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.amount {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+.cardFooter {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.downloadBtn,
+.viewBtn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.downloadBtn {
+    background: var(--color-surface-page);
+    border: 1px solid var(--color-hairline);
+    color: var(--color-ink);
+}
+
+.viewBtn {
+    background: var(--color-warning-light);
+    border: 1px solid var(--color-warning-light);
+    color: var(--color-brand-amber-deep);
+}
+
+/* List View (Table - Full Height/Scrollable Wrapper) */
+.tableContainer {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    overflow: hidden;
+    /* Header sticky requires internal flow or sticky on th */
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    background: var(--color-surface-page);
+    padding: 16px;
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    border-bottom: 1px solid var(--color-hairline);
+    position: sticky;
+    /* Make header sticky */
+    top: 0;
+    z-index: 10;
+}
+
+.table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--color-ink);
+    font-size: 0.9rem;
+}
+
+.actionIcon {
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    background: transparent;
+    border: none;
+}
+
+.actionIcon:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+}

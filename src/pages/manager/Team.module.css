@@ -1,0 +1,237 @@
+.container {
+    padding: 0;           /* mainContent in DashboardLayout provides 2rem outer padding */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--color-ink);
+}
+
+.subtitle {
+    color: var(--color-ink-muted);
+    font-size: 14px;
+}
+
+.headerActions {
+    display: flex;
+    gap: 1rem;
+}
+
+.addBtn,
+.secondaryBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.addBtn {
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    color: #fff;
+}
+
+.addBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+}
+
+.secondaryBtn {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink-muted);
+    border: 1px solid var(--color-hairline);
+}
+
+.secondaryBtn:hover {
+    background: var(--color-hairline);
+}
+
+.toolbar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.searchBox {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+}
+
+.searchBox .material-icons {
+    color: var(--color-ink-muted);
+}
+
+.searchBox input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-ink);
+    font-size: 14px;
+    box-shadow: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.searchBox input::placeholder {
+    color: var(--color-ink-muted);
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+}
+
+.select {
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+    color: var(--color-ink);
+    font-size: 14px;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.select option {
+    background: var(--color-surface);
+    color: var(--color-ink);
+}
+
+.statsBar {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--color-surface-page);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.statLabel {
+    font-size: 12px;
+    color: var(--color-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.statValue {
+    font-size: 24px;
+    font-weight: 700;
+    color: #00d4ff;
+}
+
+.contentArea {
+    background: var(--color-surface);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 1rem;
+}
+
+.footer {
+    margin-top: 1rem;
+    padding: 1rem;
+    text-align: center;
+    color: var(--color-ink-muted);
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .headerActions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .searchBox {
+        min-width: 100%;
+    }
+}
+
+.tableCard {
+    background: var(--color-surface);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--color-hairline);
+    overflow: hidden;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th {
+    background: var(--color-surface-page);
+    color: var(--color-ink-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 16px;
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table tr:hover {
+    background: var(--color-surface-page);
+}
+
+.statusBadge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}

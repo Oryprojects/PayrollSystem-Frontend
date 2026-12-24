@@ -1,0 +1,57 @@
+/* ─────────────────────────────────────────────────────────────────────
+   DashboardLayout — Single scroll-container architecture
+
+   Structure:
+     <layoutContainer>  [display:flex, height:100vh, overflow:hidden]
+       <Sidebar />       → w-[220px], h-screen, flex-shrink-0, RELATIVE
+                           (desktop: normal flex child, NOT fixed)
+                           (mobile <1024px: position:fixed overlay via Tailwind max-lg:fixed)
+       <mainWrapper>     → flex:1, flex column, overflow:hidden
+         <Header />      → flex-shrink-0, fixed height ~52px
+         <mainContent>   → flex:1, min-height:0, overflow-y:auto  ← ONLY scroll
+   ───────────────────────────────────────────────────────────────────── */
+
+.layoutContainer {
+    display: flex;
+    height: 100vh;      /* lock to viewport — body never scrolls */
+    overflow: hidden;
+}
+
+.mainWrapper {
+    flex: 1;
+    /* NO margin-left — sidebar is a normal flex child on desktop.
+       On mobile (<1024px) sidebar becomes position:fixed (Tailwind max-lg:fixed),
+       so we add margin-left only at that breakpoint via the media query below. */
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ── The ONE and ONLY scroll container ── */
+.mainContent {
+    flex: 1;
+    min-height: 0;          /* required for nested flex scroll to work */
+    overflow-y: auto;
+    padding: 2rem 2rem 3rem; /* extra bottom so content breathes at scroll end */
+    box-sizing: border-box;
+}
+
+/* Full-bleed pages (e.g. Settings) own their padding and carry sticky headers.
+   Scroller padding must be zero here — sticky elements cannot rest above the
+   scrollport's padding edge, so padding would reappear as a top gap. */
+.mainContentFullBleed {
+    padding: 0;
+}
+
+/* ── Mobile: sidebar becomes a fixed overlay, offset content area ── */
+@media (max-width: 1024px) {
+    .mainWrapper {
+        margin-left: 0;
+    }
+
+    .mainContent {
+        padding: 1rem;
+    }
+}

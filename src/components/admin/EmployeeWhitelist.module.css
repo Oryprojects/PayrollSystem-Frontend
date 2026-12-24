@@ -1,0 +1,285 @@
+.container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #F59E0B;
+    padding-bottom: 1rem;
+}
+
+.header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #1e293b;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 14px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.success {
+    background: #fef3c7;
+    border: 1px solid #fbbf24;
+    color: #92400e;
+}
+
+.message.error {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.addForm {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 300px;
+}
+
+.input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    background: #ffffff;
+    border: 2px solid #fde68a;
+    border-radius: 8px;
+    color: #1e293b;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #F59E0B;
+    background: #fffbeb;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.input::placeholder {
+    color: #94a3b8;
+}
+
+.addButton {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #F59E0B, #d97706);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+.addButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+}
+
+.bulkButton {
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: 2px solid #F59E0B;
+    border-radius: 8px;
+    color: #F59E0B;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.bulkButton:hover {
+    background: #fef3c7;
+}
+
+.bulkAddSection {
+    background: #ffffff;
+    border: 2px solid #fde68a;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.bulkAddSection label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.textarea {
+    width: 100%;
+    padding: 1rem;
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 8px;
+    color: #1e293b;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+
+.textarea:focus {
+    outline: none;
+    border-color: #F59E0B;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.textarea::placeholder {
+    color: #94a3b8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.statCard {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 2px solid #fbbf24;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.statNumber {
+    font-size: 36px;
+    font-weight: 700;
+    color: #F59E0B;
+}
+
+.statLabel {
+    font-size: 14px;
+    color: #92400e;
+    font-weight: 600;
+}
+
+.listContainer {
+    background: #ffffff;
+    border: 2px solid #fde68a;
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.listContainer h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #1e293b;
+}
+
+.emptyState {
+    text-align: center;
+    color: #94a3b8;
+    padding: 2rem;
+    font-style: italic;
+}
+
+.emailList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.emailItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.emailItem:hover {
+    background: #fef3c7;
+    border-color: #F59E0B;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
+}
+
+.emailText {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.emailText i {
+    color: #F59E0B;
+    font-size: 20px;
+}
+
+.removeButton {
+    background: transparent;
+    border: none;
+    color: #dc2626;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.removeButton:hover {
+    background: #fef2f2;
+}
+
+.removeButton i {
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .addForm {
+        min-width: 100%;
+    }
+}

@@ -1,0 +1,30 @@
+
+> ofps@0.0.0 dev
+> vite
+
+
+  [32m[1mVITE[22m v5.4.11[39m  [2mready in [0m[1m568[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5174[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m3:04:37 pm[22m [31m[1m[vite][22m[39m Pre-transform error: Failed to resolve import "../../utils/payrollCalculator" from "src/pages/admin/PayRunDetails.jsx". Does the file exist?
+[2m3:04:38 pm[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "../../utils/payrollCalculator" from "src/pages/admin/PayRunDetails.jsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mC:/Users/venka/OFPS/frontend/src/pages/admin/PayRunDetails.jsx[39m:5:30
+[33m  20 |  import styles from "./PayRunDetails.module.css";
+  21 |  import { useCompanyData } from "../../context/CompanyDataContext";
+  22 |  import PayrollCalculator from "../../utils/payrollCalculator";
+     |                                 ^
+  23 |  import api from "../../services/api";
+  24 |  const COMPANY_INFO = {[39m
+      at TransformPluginContext._formatError (file:///C:/Users/venka/OFPS/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:49255:41)
+      at TransformPluginContext.error (file:///C:/Users/venka/OFPS/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:49250:16)
+      at normalizeUrl (file:///C:/Users/venka/OFPS/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:64041:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///C:/Users/venka/OFPS/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:64173:39
+      at async Promise.all (index 7)
+      at async TransformPluginContext.transform (file:///C:/Users/venka/OFPS/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:64100:7)
+      at async PluginContainer.transform (file:///C:/Users/venka/OFPS/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:49096:18)
+      at async loadAndTransform (file:///C:/Users/venka/OFPS/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:51929:27)
+      at async viteTransformMiddleware (file:///C:/Users/venka/OFPS/frontend/node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:61881:24)
+[2m3:05:18 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx[22m
